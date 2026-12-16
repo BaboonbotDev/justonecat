@@ -1,6 +1,6 @@
 # เพียงแมวตัวหนึ่งบนโลกใบนี้ · Just One Cat in This World
 
-**Master 1.1 · Built by SR**
+**Master 1.1.1 · Built by SR**
 
 [ภาษาไทย](#ภาษาไทย) · [English](#english)
 
@@ -41,7 +41,7 @@
 | `fonts/` | ฟอนต์ Anuphan (ภาษาไทย) และ Fredoka (หัวข้อภาษาอังกฤษ) พร้อมสัญญาอนุญาต |
 | `build/` | สคริปต์สร้าง `index.html` |
 | `test/` | ชุดทดสอบทั้งหมด |
-| `SHA256SUMS` | ค่า checksum ของ Master 1.1 |
+| `SHA256SUMS` | ค่า checksum ของ Master 1.1.1 |
 
 ### แก้เกม
 ต้องมี Python 3 และ Node.js 18 ขึ้นไป ไม่ต้องติดตั้งแพ็กเกจเพิ่ม
@@ -108,7 +108,7 @@ When the game runs on GitHub Pages, the link and QR code on the share card point
 | `fonts/` | Anuphan (Thai) and Fredoka (English headings), with their licenses |
 | `build/` | Scripts that build `index.html` |
 | `test/` | All the checks |
-| `SHA256SUMS` | Checksums for Master 1.1 |
+| `SHA256SUMS` | Checksums for Master 1.1.1 |
 
 ### Changing the game
 You need Python 3 and Node.js 18 or newer. No packages to install.
