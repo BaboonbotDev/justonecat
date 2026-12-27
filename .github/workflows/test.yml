@@ -6,7 +6,11 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # this repository stores its history with SHA-256 ids, which actions/checkout cannot fetch yet, so clone by branch name
+      - name: Get the code
+        env:
+          REF: ${{ github.head_ref || github.ref_name }}
+        run: git clone --depth 1 --branch "$REF" "https://github.com/${{ github.repository }}" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
