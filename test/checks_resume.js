@@ -2,11 +2,16 @@ const { makeEnv } = require('./harness');
 const THAI = /[฀-๿]/;
 let fails = 0; const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } };
 // 1) play part of a life, stop with an event open
-const A = makeEnv({}); A.flush();
-const GA = A.G, sa = A.G.state, $a = id => A.document.getElementById(id);
-$a('btnNewLife').click(); $a('btnBorn').click(); $a('catName').value = 'Mochi'; $a('btnStartLife').click(); $a('btnPause').click();
-const ca = sa.cat; let g = 0;
-while (!ca.ended && g++ < 300) { GA.monthTick(); if (sa.ev) { if (ca.ageM > 40) break; GA.chooseEvent(0); GA.continueEvent(); } }
+// a few lives end on their first day (rare fates), so try again until one reaches an open event after 40 months
+let A, GA, sa, $a, ca, g;
+for (let tries = 0; tries < 12; tries++) {
+  A = makeEnv({}); A.flush();
+  GA = A.G; sa = A.G.state; $a = id => A.document.getElementById(id);
+  $a('btnNewLife').click(); $a('btnBorn').click(); $a('catName').value = 'Mochi'; $a('btnStartLife').click(); $a('btnPause').click();
+  ca = sa.cat; g = 0;
+  while (!ca.ended && g++ < 300) { GA.monthTick(); if (sa.ev) { if (ca.ageM > 40) break; GA.chooseEvent(0); GA.continueEvent(); } }
+  if (sa.ev && !ca.ended) break;
+}
 ok(sa.ev && !ca.ended, 'stopped at an open event at age ' + ca.ageM);
 const snap = { ageM: ca.ageM, stats: JSON.stringify(ca.stats), city: ca.city.key, coat: ca.coat.id, mem: ca.memories.length, log: ca.log.length, seen: Object.keys(ca.seen).length, title: sa.ev.en.title, home: ca.home, persona: ca.persona };
 A.document.hidden = true; // tab goes to background / closed
