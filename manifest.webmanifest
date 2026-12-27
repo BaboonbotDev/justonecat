@@ -1,0 +1,20 @@
+{
+  "name": "เพียงแมวตัวหนึ่งบนโลกใบนี้ · Just One Cat in This World",
+  "short_name": "เพียงแมว",
+  "description": "เกมชีวิตแมวหนึ่งตัวจาก 600 ล้านตัวบนโลก · One cat's whole life, somewhere on Earth.",
+  "lang": "th",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6EFE2",
+  "theme_color": "#E63946",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -9,6 +9,18 @@ const modal = id => { const i = html.indexOf('<div class="modal" id="' + id + '"
 ok(!/eraBE|eraCE|eraLabel/.test(sec('scrOrigin')), 'year option gone from the birth card');
 ok(/id="eraBE"/.test(modal('optModal')) && /id="eraCE"/.test(modal('optModal')), 'year option in Options');
 ok(/id="btnOpt"/.test(sec('scrHome')), 'Options button on home');
+// 1.1.1: home fits one phone screen: no duplicate Catdex button, the small buttons share one row
+{ const h = sec('scrHome'); ok(!/btnDexHome/.test(h), 'no second Catdex button on home'); ok((h.match(/<button/g) || []).length === 6, 'home has 6 buttons ' + (h.match(/<button/g) || []).length);
+  ok(/class="homenav"[\s\S]*btnPast[\s\S]*btnStats[\s\S]*btnAch[\s\S]*btnOpt/.test(h), 'small buttons in one row');
+  ok(/min-height:100dvh/.test(html) && /#homeCanvas,#sceneCanvas\{object-fit:cover/.test(html), 'scene fills the width and trims height');
+  const en = html.match(/hnPast: '([^']*)', hnStats: '([^']*)'/g) || []; ok(en.length === 2 && !THAI.test(en[1]), 'EN labels ' + en.join(' | ')); }
+// 1.1.2: on a phone the page itself never scrolls on home or the birthplace screen; Back sits beside Be born
+ok(/\.console:has\(\.fitscr\.active\)\{height:100vh;height:100dvh/.test(html), 'one-screen pages are exactly one screen tall');
+['scrHome', 'scrOrigin', 'scrBirth', 'scrLife'].forEach(id => ok(new RegExp('class="screen fitscr( active)?" id="' + id + '"').test(html), id + ' fits the screen'));
+ok(/#scrLife \.log\{flex:1/.test(html), 'life log takes the space that is left');
+ok(/#scrOrigin \.citylist\{flex:1/.test(html), 'city list takes the space that is left');
+ok(/class="gobar"><button[^>]*id="btnOriginBack"[\s\S]*?id="btnBorn"/.test(sec('scrOrigin')), 'Back beside Be born');
+ok(/function fitScreen\(\)/.test(html), 'pages size themselves to the screen');
 ok(!/position:sticky/.test(html.match(/\.gobar\{[^}]*\}/)[0]), 'start button does not float over the buttons above it');
 const E = makeEnv(); E.flush(); const G = E.G, st = G.state, $ = id => E.document.getElementById(id);
 const txt = id => { const w = E.writes.filter(x => x[0] === id); return w.length ? String(w[w.length - 1][2]) : ''; };

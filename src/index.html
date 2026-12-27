@@ -6,6 +6,11 @@
 <title>เพียงแมวตัวหนึ่งบนโลกใบนี้</title>
 <meta name="claude:search" content="Just One Cat in This World (เพียงแมวตัวหนึ่งบนโลกใบนี้): a cozy bilingual Thai/English life-simulation game where you are born as one house cat in a random city on Earth and live until old age. Your human's life is shaped by real country conditions such as war, conscription, crime, hardship or a lucky move abroad. Styled like a toy handheld console with pixel-art dioramas, weather, music-box tunes and many life events, with a Buddhist Era or Common Era year option. Ends with a downloadable memorial card, plus a Catdex of breeds and a world passport of cities. Similar to 1 in 8 Billion or a pet life sim.">
 <meta name="theme-color" content="#E63946">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="เพียงแมว">
 <style id="fontFaces">/*@FONTS@ Anuphan and Fredoka (SIL Open Font License) are put inside the page by build/make_dist.py, so the game needs no font server*/</style>
 <style>
 /* VOICE: warm, cheeky, picture-book tender at the end
@@ -78,35 +83,90 @@ h2.h{font:700 24px/1.32 'Fredoka','Anuphan',sans-serif;margin:4px 0 2px;text-wra
 .hero .t1{font:700 clamp(32px,9vw,44px)/1.28 'Fredoka','Anuphan',sans-serif;margin:10px 0 0;color:var(--red);text-shadow:0 3px 0 var(--ink);-webkit-text-stroke:1.2px var(--ink);text-wrap:balance}
 .hero .t2{font:700 20px/1.2 'Fredoka','Anuphan',sans-serif;margin:6px 0 4px}
 .hero p{margin:4px auto 0;max-width:34ch;color:var(--ink-muted)}
-.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.hstat{border:var(--bd);border-radius:14px;background:var(--bg-soft);padding:8px 6px;text-align:center}
-.hstat b{display:block;font:700 20px/1.1 'Fredoka',sans-serif}.hstat span{font-size:12px;color:var(--ink-muted)}
+/* 1.1.1: home fits one phone screen. The scene, title and text shrink with the screen height;
+   the scene always fills the width (see fitScreen). */
+#scrHome .stack{gap:clamp(6px,1.4vh,12px)}
+#scrHome .hero{padding:0 4px}
+/* 1.3: the logo. The game's own cat sits on a tiny world (one cat on this world); tap it and it hops. */
+#scrHome .hero.logo{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.5vw,14px);text-align:left}
+.mascot{flex:none;width:calc(clamp(56px,16vw,78px) * var(--fit,1));height:auto;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;transform-origin:50% 92%;animation:bob 2.8s ease-in-out infinite;filter:drop-shadow(0 4px 0 rgba(44,37,54,.18));-webkit-user-drag:none;user-select:none}
+.mascot.hop{animation:hop .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes hop{30%{transform:translateY(-16px) rotate(-7deg)}62%{transform:none}80%{transform:translateY(-4px)}}
+.logotxt{display:flex;flex-direction:column;align-items:flex-start;min-width:0;transform:rotate(-2.5deg)}
+#scrHome .hero.logo .t1{font-weight:700;line-height:1.12;margin:0;color:var(--red);-webkit-text-stroke:0;text-wrap:balance;letter-spacing:.01em;
+  text-shadow:2.5px 0 0 #fff,-2.5px 0 0 #fff,0 2.5px 0 #fff,0 -2.5px 0 #fff,1.8px 1.8px 0 #fff,-1.8px 1.8px 0 #fff,1.8px -1.8px 0 #fff,-1.8px -1.8px 0 #fff,
+  4.5px 0 0 var(--ink),-4.5px 0 0 var(--ink),0 4.5px 0 var(--ink),0 -4.5px 0 var(--ink),3.2px 3.2px 0 var(--ink),-3.2px 3.2px 0 var(--ink),3.2px -3.2px 0 var(--ink),-3.2px -3.2px 0 var(--ink),0 8px 0 var(--ink)}
+#scrHome .hero.logo .t2{display:inline-block;align-self:flex-end;margin:8px 4px 0 0;padding:2px 12px;background:var(--yellow);border:2.5px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink);transform:rotate(4deg);font-weight:700;line-height:1.3}
+@media (prefers-reduced-motion:reduce){.mascot,.mascot.hop{animation:none}}
+#scrHome .hero .t1{font-size:calc(clamp(28px,min(9vw,5.4vh),44px) * var(--fit,1));margin:2px 0 0}
+#scrHome .hero .t2{font-size:calc(clamp(16px,2.6vh,20px) * min(var(--fit,1),1.2));margin:2px 0}
+#scrHome .hero p{font-size:calc(clamp(13px,1.95vh,15px) * min(var(--fit,1),1.1));line-height:1.45;margin-top:2px}
+.homeacts{display:grid;gap:clamp(8px,1.4vh,12px)}
+.homenav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.homenav .btn{min-height:54px;padding:6px 4px;font-size:13px;line-height:1.25;box-shadow:var(--sh3);border-radius:14px;overflow-wrap:anywhere}
+.hline{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:12px;color:var(--ink-muted);text-align:center}
+.hline b{font:700 13px/1 'Fredoka',sans-serif;color:var(--ink)}
+@media (max-width:359px){.homenav{gap:6px}.homenav .btn{font-size:12px;padding:6px 2px}}
+/* 1.1.2: on a phone each of home, birthplace, birth card and play screen is exactly one screen tall, so the page
+   itself never scrolls. fitScreen() then sizes the scene, title and portrait (--fit) to fill the screen without spilling.
+   (100vh on a phone is the height with the address bar hidden, which is what left a scrollbar in 1.1.1.) */
+@media (max-width:500px){
+  .console{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin-bottom:0}
+  body{min-height:100vh;min-height:100dvh}
+  .console>main{flex:1;display:flex;flex-direction:column}
+  body:has(.fitscr.active){min-height:0}
+  .console:has(.fitscr.active){height:100vh;height:100dvh;min-height:0}
+  .console:has(.fitscr.active)>main{min-height:0}
+  .console:has(.fitscr.active) .foot{padding:6px 0 8px}
+  .fitscr.active{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding-top:10px;padding-bottom:10px;animation:fade .28s ease-out}
+  .fitscr.active>.stack{flex:1;min-height:0;display:flex;flex-direction:column}
+  #scrHome.active>.stack{justify-content:space-evenly}
+  #scrOrigin.active>.stack{gap:10px}
+  #scrOrigin #pickerBox{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  #scrOrigin #citySearch{margin-top:8px!important;min-height:42px;padding:8px 12px}
+  #scrOrigin .regions{padding:6px 1px 2px}
+  #scrOrigin .citylist{flex:1 1 96px;min-height:96px;max-height:none;margin-top:6px}
+  #scrOrigin .citysel{margin-top:6px;min-height:1.3em}
+  #scrOrigin .seg button{min-height:40px}
+  #scrBirth.active>.stack{gap:calc(4px + 8px * var(--fit,1))}
+  #scrBirth .portrait{width:calc(116px * var(--fit,1));height:calc(116px * var(--fit,1));border-radius:16px}
+  #scrBirth .bname{font-size:calc(15px + 6px * var(--fit,1))}
+  #scrBirth .card{padding:calc(6px + 6px * var(--fit,1)) 12px}
+  #scrBirth .facts{gap:6px}#scrBirth .fact{padding:calc(4px + 4px * var(--fit,1)) 10px}
+  #scrBirth .namein{min-height:42px;padding:8px 12px}
+  #scrBirth #birthNote{font-size:11px!important;line-height:1.4!important}
+  #scrBirth .btn{min-height:46px;padding:8px 12px}
+  #scrLife.active{gap:0}
+  #homeCanvas,#sceneCanvas{object-fit:cover;object-position:50% 60%}
+  #scrLife .hud{margin-bottom:6px}#scrLife .meta{margin:6px 0}#scrLife .bars{margin:6px 0;gap:6px 12px}
+  #scrLife .ctrl{margin:8px 0}#scrLife .act{min-height:54px}#scrLife .cd{margin:8px 0}
+  #scrLife .log{flex:1 1 72px;min-height:72px;overflow-y:auto;align-content:start;overscroll-behavior:contain}
+}
+@media (max-width:500px) and (max-height:640px){#scrOrigin #paceHint{display:none}#scrOrigin .citylist{min-height:80px;flex-basis:80px}#scrOrigin.active>.stack{gap:8px}}
+@media (max-height:640px){#scrHome .homeacts>.btn{min-height:46px;padding:8px 12px}}
 .keys{font-size:12px;color:var(--ink-muted);text-align:center;margin:0}
 </style>
-    <section class="screen active" id="scrHome">
+    <section class="screen fitscr active" id="scrHome">
       <div class="stack">
         <div class="lcd"><canvas class="px" id="homeCanvas" width="240" height="100"></canvas></div>
-        <div class="hero">
-          <h1 class="t1" data-i18n="title1">เพียงแมวตัวหนึ่ง</h1>
-          <div class="t2" data-i18n="title2">บนโลกใบนี้</div>
-          <p data-i18n="tagline"></p>
-          <p data-i18n="howto"></p>
+        <div class="hero logo">
+          <img class="mascot" id="logoMascot" alt="" width="42" height="59" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAA7CAYAAAANSRhlAAAGDklEQVR4nO2ZfWhVZRzHP/d2p2OTtO3q5qZhV6+07Uo15YbSHyXD3jShYYgQghEMm5A1b0ZpxAqWhRLOIUSC+IdmTYmIosxMKmiySe1FvXM69G5ubrs53d3rvff0x905O+fce97uCxH0hcue8zy/53e++72d33kO/I//CDxur5AJ2bTC4/YKg8e2CGYImJW1p49ePM7tXaZrLY/bK5zbu8yULkfaWKkwy/48o4OHOFPtoKI+Mdkz1Q7CwW5ynK8Bn+rqs6WboMftFc5UO6ZvDqODhwBw5C0BoKO9j9KyQsLBbgCFXEV9mLbOpoScMup6OURi6rFZZJSoaE3/rWzJooBiLMoYISNEu4MCHf56HHlLFKTUaGkOANDhr6c7qF8gMpJMS/JstDQHCOfFwm2kN0B44XjcWC0PhZo605pMYiKJqKgPS2P5vN6aVkJlNEa3HnEC0Or/w9JaImSUaN+VKQBqPl9naS0RMlbwAXaFQuyqduB8vg6AwePNAORvKqUO2BXyQShkSlfKMerb+a6Urr7ya5y+MMyGpX9L6/kv7pPGj619A4CLZ/dLc0OnfNK4oj7Mc+uVFt534AMb6FjU4/YKWk+JRIo8bq/gK489twN3ZkpNvoykSFA+lsvK9amRcNLj9goNlXPY3jgSl4HqJkO0wPrZv1NaFisvpy8MU3J/EICiDW/p/qO933wEQNUXEdo6m2xyD8mJxxH1uL3CvtV9AJSvXCSVC5FgQ+UciZCIjvY+lqtqY/23QZ4sf0C6zn2iSrEe+vWwNH69MaL5jBehcL2apHxebMc62vvilIz0XoWFixRzawpH6Rqcxyu1h/jpQDV3zx+O2/fm6QiAIck4oiJmFxXzZ48gKTLbM6qxcYUdITzG2h0fx60deb/GNEmQ1VHRmk5XMQBdnbeBmZ5R/I30XlVcJ9MJAWx77xNL8oqC73QVc28crly5TUNbfpxwS3NAERJW5lKFgujYFFy6PIBj2hnq5/O/CQXRG5192G0Cqx5dkLJiscUbPtegKOrJQkE0IthY6l5AOJqy3rRD4Vv3wwWMTEBrWz/gVAgaxeLN6SdMR1s/pZ5iRZK1NAcoXT2k2Lvf9zYwJzmiOVlwsXUAh916C7B4no2uQYGpKEyG49dHxyYt65RDcn1bZ5Pt5WOxuvnQsgXTr7kJ7qiDiTBMRW1MJNg2Nj6h+FlFXFp7SucD8ONvt9jizqLnTqxMDY7fR4+qgVDPzc2G3KwoU5H4G03KJk991sAjznHO9iTpeoDZDmj+a4Ach41tTzs56xcY6++npKRQstTPnQL9fXcpKCzg5qUZooXh25SUxPqAr1tjGXnzxh0WP1iEb2fsbfPZUhsTw/e4PHc+YP7ISUG0rbPJ9upxr1BVBsWuAq4PCcy710P3aDauaZLnuwS2P1MEFMUpa/geXGG5DLAm9vfgL7E3Tt/GYkn+u45AckRFsofxCrRHqCoL4rBn8dSqfK4PQff1ISI5eQSCiWM3EoUdX8Vc/II3sYzWXiPopncyx4Hiy9qK5Y8bzhd8uIn+d7401ZiYqkMet1dw1Z4gZG8E4OC6Gnb8kLipyI1WauoR96vlr+3ZbEjW8C1UtKoZklpkzMyn5XzUVXtCGuuR1IOWpXOjlQr9WtAlKrpcxMF1NRbpmYer9oSuVU1ZVHSPWWtquTk3WilZVj42A1NErSg0I59ovfdqt+4eTaJqt6cKLSvDDMnsrXWa7s9oC68mJ78WrWpkSRGmD8nMul+U07OguG6WJFg8zUsm9rQw4O+ycmvrrpeTCdkbLScaWCcJKZ6PapHUc7uc5CQnTd8rbQe5iRJFDbUlZ/GSaf2G3ZNRidJqNNTzidytJjp+dHdmPoiZbUCSiUk1MnaGL7pfi6QVt4OJflTL/UZ1EmDYv1IaT3JSl5ye28GkRa/t2Rw3Z1SW5CRB34LjR3cbcjAkavb8Uo5kYjLlDl9UYtaqA/4uS/Fn5HIRlqylV65C9sY4dxvBLElI4juT2IapCVtpMMSYtBJWlsuTqFweCpkmCSl+uZM3udlb6zTl5FmdTHJCGj+D672YJUtOjn8AQJ/icGVzpsUAAAAASUVORK5CYII=">
+          <div class="logotxt">
+            <h1 class="t1" data-i18n="title1">เพียงแมวตัวหนึ่ง</h1>
+            <div class="t2" data-i18n="title2">บนโลกใบนี้</div>
+          </div>
         </div>
-        <button type="button" class="btn mint" id="btnResume" hidden></button>
-        <button type="button" class="btn red" id="btnNewLife" data-i18n="newLife">🐾 เริ่มชีวิตใหม่</button>
-        <div class="row2">
-          <button type="button" class="btn yel" id="btnPast" data-i18n="pastLives">📜 ชาติก่อน</button>
-          <button type="button" class="btn lav" id="btnDexHome" data-i18n="catdex">📖 สมุดสะสม</button>
-        </div>
-        <div class="row2">
-          <button type="button" class="btn" id="btnStats" data-i18n="statsBtn"></button>
-          <button type="button" class="btn" id="btnAch"></button>
-        </div>
-        <button type="button" class="btn" id="btnOpt" data-i18n="optBtn"></button>
-        <div class="hstats">
-          <div class="hstat"><b id="homeLives">0</b><span data-i18n="statLives"></span></div>
-          <div class="hstat"><b id="homeBreeds">0/65</b><span data-i18n="statBreeds"></span></div>
-          <div class="hstat"><b id="homeCities">0/235</b><span data-i18n="statCities"></span></div>
+        <div class="homeacts">
+          <button type="button" class="btn mint" id="btnResume" hidden></button>
+          <button type="button" class="btn red" id="btnNewLife" data-i18n="newLife">🐾 เริ่มชีวิตใหม่</button>
+          <div class="homenav">
+            <button type="button" class="btn yel" id="btnPast" data-i18n="hnPast">📜 ชาติก่อน</button>
+            <button type="button" class="btn" id="btnStats" data-i18n="hnStats">📊 สถิติ</button>
+            <button type="button" class="btn lav" id="btnAch"></button>
+            <button type="button" class="btn" id="btnOpt" data-i18n="optBtn">⚙️ ตั้งค่า</button>
+          </div>
+          <div class="hline"><span><b id="homeLives">0</b> <span data-i18n="statLives"></span></span><span><b id="homeBreeds">0/65</b> <span data-i18n="statBreeds"></span></span><span><b id="homeCities">0/235</b> <span data-i18n="statCities"></span></span></div>
         </div>
       </div>
     </section>
@@ -122,9 +182,9 @@ h2.h{font:700 24px/1.32 'Fredoka','Anuphan',sans-serif;margin:4px 0 2px;text-wra
 .regions button{flex:none;min-height:36px;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:0 12px;font:600 13px/1 'Anuphan',sans-serif;white-space:nowrap}
 .regions button.on{background:var(--ink);color:#fff}
 .or{display:flex;align-items:center;gap:10px;color:var(--ink-muted);font:700 13px/1 'Fredoka','Anuphan',sans-serif;margin:2px 0 -2px}.or::before,.or::after{content:'';flex:1;height:2px;background:#E6DCC8}
-.gobar{display:grid;gap:8px}
+.gobar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:8px}
 </style>
-    <section class="screen" id="scrOrigin">
+    <section class="screen fitscr" id="scrOrigin">
       <div class="stack">
         <h2 class="h" data-i18n="originTitle"></h2>
         <div class="seg">
@@ -148,8 +208,7 @@ h2.h{font:700 24px/1.32 'Fredoka','Anuphan',sans-serif;margin:4px 0 2px;text-wra
           </div>
           <p class="sub" id="paceHint" style="margin-top:6px;font-size:13px"></p>
         </div>
-        <div class="gobar"><button type="button" class="btn red" id="btnBorn"></button></div>
-        <button type="button" class="btn" id="btnOriginBack" data-i18n="back"></button>
+        <div class="gobar"><button type="button" class="btn" id="btnOriginBack" data-i18n="back"></button><button type="button" class="btn red" id="btnBorn"></button></div>
       </div>
     </section>
 <style>
@@ -163,7 +222,7 @@ h2.h{font:700 24px/1.32 'Fredoka','Anuphan',sans-serif;margin:4px 0 2px;text-wra
 .fact b{display:block;font:700 15px/1.3 'Fredoka','Anuphan',sans-serif}
 .namein{width:100%;min-height:46px;border:var(--bd);border-radius:14px;padding:10px 12px;font:600 16px/1.2 'Anuphan',sans-serif;background:#fff;color:var(--ink)}
 </style>
-    <section class="screen" id="scrBirth">
+    <section class="screen fitscr" id="scrBirth">
       <div class="stack">
         <div class="birthtop">
           <canvas class="px portrait" id="birthPortrait" width="64" height="64"></canvas>
@@ -201,6 +260,7 @@ h2.h{font:700 24px/1.32 'Fredoka','Anuphan',sans-serif;margin:4px 0 2px;text-wra
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
 .pill{border:2px solid var(--ink);border-radius:999px;padding:3px 10px;font:600 12px/1.4 'Anuphan',sans-serif;background:var(--bg-soft);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .pill.sky{background:#DDF0FC}
+.pill.bent{background:#FFF;border-style:dashed}.chip.bentchip{background:#FFE8F0;border-color:var(--ink)}.pill.bent.on{background:#FFE8F0;border-style:solid}
 .statlist{display:flex;flex-direction:column;margin:4px 0 8px}
 .statrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;padding:7px 2px;border-bottom:2px dashed rgba(44,37,54,.18);font:500 14px/1.35 'Anuphan',sans-serif}
 .statrow span{color:#6E657A;flex:0 1 auto;min-width:0}
@@ -243,10 +303,10 @@ h2.h{font:700 24px/1.32 'Fredoka','Anuphan',sans-serif;margin:4px 0 2px;text-wra
 .log li{border:2px solid #E6DCC8;border-radius:12px;padding:7px 10px;font-size:13px;line-height:1.45;background:#fff}
 .log li b{font:700 12px/1 'Fredoka','Anuphan',sans-serif;color:var(--red);margin-right:4px;white-space:nowrap}
 </style>
-    <section class="screen" id="scrLife">
+    <section class="screen fitscr" id="scrLife">
       <div class="hud"><span class="nm" id="lifeName"></span><span class="tag" id="lifeStage"></span><span class="age" id="lifeAge"></span></div>
       <div class="scenebox lcd"><canvas class="px" id="sceneCanvas" width="240" height="120"></canvas><span class="pausebadge" id="pauseBadge" data-i18n="paused" hidden></span><button type="button" class="ambbtn" id="btnAmb" aria-pressed="true">🌧️</button></div>
-      <div class="meta"><span class="pill" id="lifeCity"></span><span class="pill sky" id="lifeWeather"></span><span class="pill" id="lifePersona"></span><span class="pill need" id="lifeNeed"></span><span class="pill owner" id="lifeOwner" hidden></span></div>
+      <div class="meta"><span class="pill" id="lifeCity"></span><span class="pill sky" id="lifeWeather"></span><span class="pill" id="lifePersona"></span><span class="pill bent" id="lifeBent"></span><span class="pill need" id="lifeNeed"></span><span class="pill owner" id="lifeOwner" hidden></span></div>
       <div class="bars">
         <div class="stat"><div class="lab"><span data-i18n="health"></span><span id="valHealth">0</span></div><div class="bar"><i id="barHealth"></i></div></div>
         <div class="stat"><div class="lab"><span data-i18n="happy"></span><span id="valHappy">0</span></div><div class="bar"><i id="barHappy"></i></div></div>
@@ -445,6 +505,25 @@ h2.h{font:700 24px/1.32 'Fredoka','Anuphan',sans-serif;margin:4px 0 2px;text-wra
           <button type="button" id="eraCE" data-i18n="eraCE"></button>
         </div>
         <p class="sub" id="eraHint" style="margin-top:6px;font-size:13px"></p>
+      </div>
+      <div id="appBox">
+        <p class="label" data-i18n="appLabel"></p>
+        <button type="button" class="btn mint" id="btnInstall" data-i18n="appInstall" hidden></button>
+        <p class="sub" id="appHint" style="margin-top:6px;font-size:13px"></p>
+      </div>
+      <div>
+        <p class="label" data-i18n="saveLabel"></p>
+        <div class="row2">
+          <button type="button" class="btn" id="btnSaveOut" data-i18n="saveOut"></button>
+          <button type="button" class="btn" id="btnSaveIn" data-i18n="saveIn"></button>
+        </div>
+        <button type="button" class="btn" id="btnSaveUndo" style="margin-top:10px" hidden></button>
+        <input type="file" id="saveFile" accept=".json,application/json,text/plain" hidden>
+        <div class="card" id="saveConfirm" style="margin-top:10px" hidden>
+          <p id="saveConfirmTxt" style="margin:0 0 10px"></p>
+          <div class="row2"><button type="button" class="btn" id="saveNo" data-i18n="saveNo"></button><button type="button" class="btn red" id="saveYes" data-i18n="saveYes"></button></div>
+        </div>
+        <p class="sub" id="saveHint" data-i18n="saveHint" style="margin-top:6px;font-size:13px"></p>
       </div>
     </div>
   </div>
@@ -966,7 +1045,7 @@ const EVENTS = [
  ]},
 
 /* ---------- 4. PARALLEL OWNER STORYLINE (2) ---------- */
-{id:'owner_partner',cat:4,minM:18,maxM:160,once:true,notAbandoned:true,setFlag:'partner',cond:c=>!c.companions.partner,
+{id:'owner_partner',cat:4,minM:18,maxM:160,once:true,notAbandoned:true,setFlag:'partner',cond:c=>!c.companions.partner&&pathOk(c,'partner'),
  th:{title:"ทาสมีคนรัก",desc:"ช่วงนี้ทาสยิ้มกับโทรศัพท์บ่อยผิดปกติ วันนี้มีคนแปลกหน้ากลิ่นน้ำหอมมาที่บ้าน และนั่งตรงที่ประจำของคุณบนโซฟา"},
  en:{title:"Your Human Is in Love",desc:"Lately your human smiles at their phone a lot. Today a perfumed stranger comes over and sits in YOUR spot on the sofa."},
  choices:[
@@ -974,7 +1053,7 @@ const EVENTS = [
   {th:"นอนแทรกตรงกลางระหว่างสองคน",en:"Wedge yourself right between them",act:'partner',fx:{happy:4,bond:6},resTh:"ไม่ว่าจะเดตกี่ครั้ง คุณก็คือก้างขวางคอตัวจริง",resEn:"No matter how many dates follow, you remain the official chaperone."},
   {th:"แก้แค้นด้วยการฉี่ใส่รองเท้าเขา",en:"Take revenge in their shoes",act:'partner',fx:{happy:6,bond:-6},resTh:"ทาสอายแทบแทรกแผ่นดิน แต่คนรักใหม่หัวเราะและให้อภัย",resEn:"Your human is mortified. The newcomer laughs and forgives you."}
  ]},
-{id:'owner_baby',cat:4,minM:30,maxM:200,once:true,notAbandoned:true,reqFlag:'partner',setFlag:'baby',cond:c=>c.companions.partner&&c.ageM-(c.flags.partnerAt||0)>=12,
+{id:'owner_baby',cat:4,minM:30,maxM:200,once:true,notAbandoned:true,reqFlag:'partner',setFlag:'baby',cond:c=>c.companions.partner&&c.ageM-(c.flags.partnerAt||0)>=12&&pathOk(c,'baby'),
  th:{title:"สมาชิกตัวจิ๋ว",desc:"วันนี้ทาสกลับมาพร้อมห่อผ้าเล็กๆ ที่ส่งเสียงร้องแปลกๆ บ้านหอมกลิ่นแป้งเด็ก และทุกคนเดินย่องเบาๆ"},
  en:{title:"The Tiny New Human",desc:"Your humans come home with a little bundle that makes strange noises. The house smells of baby powder, and everyone tiptoes."},
  choices:[
@@ -1062,7 +1141,7 @@ const EVENTS = [
     fail:{act:'grandma',fx:{happy:-10,bond:-6},memory:true,resTh:"สุดท้ายคุณต้องย้ายไปอยู่กับคุณยายของทาส ทาสแวะมาเยี่ยมทุกวันอาทิตย์",resEn:"In the end you move in with your human's grandmother. Your human visits every Sunday."}}},
   {th:"ย้ายไปนอนห้องส่วนตัว",en:"Move into a room of your own",fx:{happy:-4,bond:6},resTh:"คุณได้ห้องส่วนตัวที่มีหน้าต่างวิวดีที่สุด และทุกคนก็หายใจโล่งขึ้น",resEn:"You get a private room with the best window, and everyone breathes easier."}
  ]},
-{id:'mega_dog',cat:6,minM:12,maxM:200,once:true,notAbandoned:true,setFlag:'dog',dramaChance:0.25,cond:c=>!c.companions.dog,
+{id:'mega_dog',cat:6,minM:12,maxM:200,once:true,notAbandoned:true,setFlag:'dog',dramaChance:0.25,cond:c=>!c.companions.dog&&petOk(c,'dog'),
  th:{title:"หมาจอมซนมาอยู่ด้วย",desc:"ทาสพาลูกหมาหูตูบสีทองตัวหนึ่งเข้าบ้าน มันวิ่งมาดมคุณ หางกระดิกแรงจนก้นส่าย"},
  en:{title:"Enter the Puppy",desc:"Your human brings home a floppy-eared golden puppy. It bounds over to sniff you, wagging so hard its whole rear end wiggles."},
  choices:[
@@ -1106,7 +1185,7 @@ const EVENTS = [
   {th:"เบียดนอนพิงท้องอุ่นๆ ของมัน",en:"Curl up against its warm belly",fx:{happy:10,bond:4,health:2},memory:true,resTh:"สองเพื่อนแก่หลับพร้อมกันใต้แดดบ่าย ทาสถ่ายรูปไว้สิบรูป",resEn:"Two old-timers snoozing in the sun. Your human takes ten photos."},
   {th:"เลียหูให้มัน หูเดียวกับที่เคยตบ",en:"Groom the same ears you once bopped",fx:{bond:6,happy:8},resTh:"จากศัตรูหมายเลขหนึ่ง สู่เพื่อนรักที่สุด",resEn:"From enemy number one to best friend."}
  ]},
-{id:'cb_second_cat',cat:7,minM:24,maxM:230,once:true,notAbandoned:true,reqFlag:'window_friend',dramaChance:0.4,cond:c=>!c.companions.cat2,
+{id:'cb_second_cat',cat:7,minM:24,maxM:230,once:true,notAbandoned:true,reqFlag:'window_friend',dramaChance:0.4,cond:c=>!c.companions.cat2&&petOk(c,'cat'),
  th:{title:"เพื่อนจากหน้าต่างย้ายเข้าบ้าน",desc:"แมวจรขาวดำที่เคยมานั่งมองคุณผ่านกระจก นอนป่วยอยู่ใต้ต้นไม้ ทาสอุ้มมันเข้าบ้าน แล้วหันมามองหาความเห็นจากคุณ"},
  en:{title:"The Window Friend Moves In",desc:"The black-and-white stray who used to watch you through the window lies sick under a tree. Your human carries it inside and looks to you for approval."},
  choices:[
@@ -2572,6 +2651,91 @@ hurt:{fx:{health:-22,happy:-8},memory:true,flag:'spaceScar',resTh:"คุณไ�
 hurt:{fx:{health:-22,happy:-8},memory:true,flag:'spaceScar',resTh:"ถังน้ำกั้นรังสีไว้ได้ครึ่งเดียว ตาข้างหนึ่งของคุณขุ่นลงจนมองไม่เห็น แต่คุณยังจำเสียงทาสได้ดี",resEn:"The water tanks block only half the radiation. One of your eyes clouds over and goes blind, but you still know your human's voice."},
     fail:{act:'fate',cause:'solar',fx:{},resTh:"ใต้เตียงไม่มีอะไรกั้นรังสีเลย ทาสหาคุณเจอเมื่อพายุผ่านไปแล้ว",resEn:"Nothing under the bed stops the radiation. Your human finds you after the storm has passed."}}}
  ]},
+/* ---- 1.3: events that open up only once the player's care has shaped the cat (see BENTS) ---- */
+{id:'bent_sweet_sick',cat:8,minM:8,maxM:260,once:true,notAbandoned:true,weight:3,reqFlag:c=>c.shaped==='sweet',
+ th:{title:"เพื่อนตัวอุ่นยามป่วย",desc:"ทาสนอนซมเพราะไข้หวัด ทั้งวันไม่ยอมลุกจากเตียง"},
+ en:{title:"A Warm Friend on a Sick Day",desc:"Your human is down with a fever and hasn't left the bed all day."},
+ choices:[
+  {th:"นอนขดบนอกทาสทั้งวัน",en:"Curl up on your human's chest all day",fx:{bond:8,happy:2},memory:true,resTh:"ทาสบอกว่าเสียงครางของคุณช่วยให้หายเร็วกว่ายา",resEn:"Your human swears your purring worked better than the medicine."},
+  {th:"คาบของเล่นตัวโปรดมาวางข้างหมอน",en:"Bring your favorite toy to the pillow",fx:{bond:6,happy:4},resTh:"ทาสหัวเราะทั้งที่เสียงแหบ แล้วเก็บของเล่นชิ้นนั้นไว้ข้างเตียงอีกหลายวัน",resEn:"Your human laughs in a croaky voice and keeps the toy by the bed for days."}
+ ]},
+{id:'bent_sweet_guest',cat:8,minM:8,maxM:260,once:true,notAbandoned:true,weight:3,reqFlag:c=>c.shaped==='sweet',
+ th:{title:"แขกที่กลัวแมว",desc:"เพื่อนของทาสมาเยี่ยม และบอกตั้งแต่หน้าประตูว่ากลัวแมวมาก"},
+ en:{title:"The Guest Who Fears Cats",desc:"A friend of your human visits and announces at the door that cats terrify them."},
+ choices:[
+  {th:"ค่อย ๆ เดินไปนั่งข้างเขาเงียบ ๆ",en:"Quietly go and sit beside them",fx:{bond:4,happy:5},resTh:"ผ่านไปหนึ่งชั่วโมง แขกคนนั้นกำลังเกาคางคุณ และขอรูปคุณกลับบ้าน",resEn:"An hour later the guest is scratching your chin and asks for a photo of you."},
+  {th:"หลบเข้าห้องให้เขาสบายใจ",en:"Slip away so they can relax",fx:{bond:3,happy:-2},resTh:"แขกขอบคุณทาสที่เลี้ยงแมวมีมารยาทขนาดนี้",resEn:"The guest thanks your human for raising such a polite cat."}
+ ]},
+{id:'bent_sweet_stray',cat:8,minM:8,maxM:260,once:true,earthOnly:true,weight:3,reqFlag:c=>c.shaped==='sweet',
+ th:{title:"เพื่อนใหม่หลังรั้ว",desc:"ลูกแมวจรตัวผอมมาร้องอยู่หลังรั้วทุกเย็น"},
+ en:{title:"A New Friend Behind the Fence",desc:"A skinny stray kitten cries behind the fence every evening."},
+ choices:[
+  {th:"แบ่งมุมอุ่น ๆ ข้างรั้วให้มันนอน",en:"Share your warm corner by the fence",fx:{bond:3,happy:6},memory:true,resTh:"คนในละแวกนั้นเห็นคุณสองตัวนอนพิงกัน เลยเริ่มวางชามข้าวไว้ให้ทุกวัน",resEn:"The neighbors see you two napping side by side and start leaving out a food bowl every day."},
+  {th:"เลียหัวมันผ่านช่องรั้ว",en:"Groom its head through the fence",fx:{happy:5},resTh:"ลูกแมวตัวนั้นมาหาคุณทุกเย็น จนคนแถวนั้นเรียกว่าคู่หูหลังรั้ว",resEn:"The kitten comes back every evening, and the neighborhood calls you the fence buddies."}
+ ]},
+{id:'bent_brave_snake',cat:8,minM:8,maxM:240,once:true,earthOnly:true,weight:3,reqFlag:c=>c.shaped==='brave',
+ th:{title:"งูในสนาม",desc:"งูตัวเล็กเลื้อยเข้ามาใกล้ที่เด็ก ๆ ข้างบ้านกำลังเล่นกันอยู่"},
+ en:{title:"A Snake in the Yard",desc:"A small snake slides toward the spot where the neighbor's kids are playing."},
+ choices:[
+  {th:"ยืนขู่ขวางทางจนงูเลื้อยหนีไป",en:"Stand in its way and hiss until it leaves",fx:{happy:8,health:-2},memory:true,resTh:"เด็ก ๆ วิ่งไปเรียกผู้ใหญ่ทัน ตั้งแต่วันนั้นคุณได้ฉายาว่ายามประจำซอย",resEn:"The kids run for a grown-up in time. From then on you're known as the street's night guard."},
+  {th:"ร้องเสียงดังเรียกคนมาช่วย",en:"Yowl loudly for help",fx:{happy:4,bond:3},resTh:"ผู้ใหญ่มาจับงูไปปล่อยไกล ๆ แล้วชมว่าคุณฉลาดกว่าหมาบ้านข้าง ๆ",resEn:"A grown-up takes the snake far away and says you're smarter than the dog next door."}
+ ]},
+{id:'bent_brave_roof',cat:8,minM:8,maxM:200,once:true,earthOnly:true,weight:3,reqFlag:c=>c.shaped==='brave',
+ th:{title:"นักสำรวจหลังคา",desc:"คุณปีนขึ้นไปถึงหลังคา และเห็น{city}ทั้งเมืองตอนพระอาทิตย์ตก"},
+ en:{title:"Rooftop Explorer",desc:"You climb all the way to the roof and see the whole of {city} at sunset."},
+ choices:[
+  {th:"นั่งดูแสงสุดท้ายจนฟ้ามืด",en:"Watch the last light until dark",fx:{happy:8},resTh:"ไม่มีใครรู้ว่าคุณขึ้นไปได้ยังไง แต่หลังจากนั้นคุณขึ้นไปนั่งตรงนั้นทุกเย็น",resEn:"Nobody knows how you got up there, but you return to that spot every evening after."},
+  {th:"กระโดดข้ามไปหลังคาบ้านข้าง ๆ",en:"Leap across to the next roof",fx:{happy:6,health:-3},resTh:"ลงได้สวยแต่ขาเจ็บไปสองวัน ทาสบ่นยาวแต่ก็อุ้มคุณทั้งวัน",resEn:"A clean landing, a sore leg for two days. Your human grumbles and carries you everywhere."}
+ ]},
+{id:'bent_brave_vet',cat:8,minM:8,maxM:260,once:true,notAbandoned:true,weight:3,reqFlag:c=>c.shaped==='brave',
+ th:{title:"หมอไม่น่ากลัว",desc:"วันฉีดวัคซีน แมวตัวอื่นในคลินิกร้องลั่นกันทั้งห้อง"},
+ en:{title:"Not Afraid of the Vet",desc:"Vaccine day. Every other cat in the clinic is wailing."},
+ choices:[
+  {th:"เดินออกจากกรงเองแล้วยื่นขาให้หมอ",en:"Walk out of the carrier and offer your paw",fx:{health:5,happy:2},resTh:"หมอบอกว่าทำงานมายี่สิบปี เพิ่งเจอแมวใจถึงขนาดนี้",resEn:"The vet says twenty years on the job and they've never met a cat this bold."},
+  {th:"นั่งนิ่ง ๆ ให้แมวตัวอื่นเห็นเป็นตัวอย่าง",en:"Sit calmly as an example to the others",fx:{health:4,bond:3},resTh:"เสียงร้องในคลินิกเงียบลงทีละตัว ทาสยิ้มภูมิใจตลอดทางกลับบ้าน",resEn:"The wailing dies down one cat at a time. Your human beams all the way home."}
+ ]},
+{id:'bent_chill_storm',cat:8,minM:8,maxM:260,once:true,notAbandoned:true,earthOnly:true,weight:3,reqFlag:c=>c.shaped==='chill',
+ th:{title:"คืนพายุเข้า",desc:"คืนนี้ฟ้าร้องดังสนั่น ทั้งบ้านตื่นกันหมด"},
+ en:{title:"Storm Night",desc:"Thunder booms all night and the whole house is awake."},
+ choices:[
+  {th:"นอนกลางเตียงอย่างสงบ",en:"Sleep peacefully in the middle of the bed",fx:{bond:5,energy:4},resTh:"เห็นคุณหลับสบาย ทาสก็ค่อย ๆ หายกลัวและหลับตามไปด้วย",resEn:"Seeing you sleep so soundly, your human relaxes and drifts off too."},
+  {th:"ครางเบา ๆ ข้างหูทาส",en:"Purr softly by your human's ear",fx:{bond:6,happy:2},memory:true,resTh:"ทาสบอกว่าคืนนั้นเป็นคืนพายุที่อบอุ่นที่สุด",resEn:"Your human calls it the coziest storm they ever sat through."}
+ ]},
+{id:'bent_chill_noise',cat:8,minM:8,maxM:260,once:true,notAbandoned:true,earthOnly:true,weight:3,reqFlag:c=>c.shaped==='chill',
+ th:{title:"บ้านข้าง ๆ ซ่อมบ้าน",desc:"ช่างเจาะผนังบ้านข้าง ๆ ทั้งวัน ติดกันทั้งสัปดาห์"},
+ en:{title:"Renovation Next Door",desc:"Workers drill the wall next door all day, all week."},
+ choices:[
+  {th:"หาที่นอนใหม่ในตู้เสื้อผ้า",en:"Find a new bed in the wardrobe",fx:{energy:6,happy:2},resTh:"ทาสหาคุณไม่เจอครึ่งวัน สุดท้ายเจอนอนกรนอยู่บนเสื้อตัวโปรด",resEn:"Your human searches half the day and finds you snoring on their favorite sweater."},
+  {th:"นั่งดูช่างทำงานอย่างตั้งใจ",en:"Watch the workers with great interest",fx:{happy:5},resTh:"ช่างใจดีตั้งให้คุณเป็นหัวหน้าคุมงาน และเกาหัวให้ทุกครั้งที่พักเที่ยง",resEn:"The kind workers name you site supervisor and scratch your head every lunch break."}
+ ]},
+{id:'bent_chill_zen',cat:8,minM:8,maxM:260,once:true,notAbandoned:true,weight:3,reqFlag:c=>c.shaped==='chill',
+ th:{title:"ครูสอนสมาธิ",desc:"ทาสเริ่มนั่งสมาธิทุกเช้า และพยายามไม่ให้คุณมากวน"},
+ en:{title:"The Meditation Teacher",desc:"Your human starts meditating every morning and tries to keep you away."},
+ choices:[
+  {th:"มานั่งหลับตาข้าง ๆ",en:"Sit beside them with your eyes closed",fx:{bond:5,energy:3},memory:true,resTh:"ทาสถ่ายคลิปไว้ แมวนั่งสมาธินิ่งกว่าคนกลายเป็นคลิปดังในกลุ่มเพื่อน",resEn:"Your human films it. A cat out-meditating a human becomes a hit with their friends."},
+  {th:"นอนบนเสื่อของทาสแทน",en:"Take over the mat for a nap",fx:{energy:6,happy:3},resTh:"ทาสยอมแพ้ แล้วซื้อเสื่ออีกผืนให้คุณ",resEn:"Your human gives up and buys you a mat of your own."}
+ ]},
+{id:'bent_foodie_kitchen',cat:8,minM:8,maxM:260,once:true,notAbandoned:true,weight:3,reqFlag:c=>c.shaped==='foodie',
+ th:{title:"ผู้ช่วยเชฟ",desc:"ทาสทำกับข้าวมื้อใหญ่ กลิ่นปลาลอยไปทั้งบ้าน"},
+ en:{title:"Sous-Chef",desc:"Your human is cooking a big meal and the smell of fish fills the house."},
+ choices:[
+  {th:"นั่งเฝ้าหน้าเตาเหมือนผู้ช่วยเชฟ",en:"Stand guard by the stove like a sous-chef",fx:{happy:6,bond:3},resTh:"ได้ชิมปลาต้มไม่ใส่เกลือชิ้นแรกก่อนใคร",resEn:"You get the first bite of plain boiled fish, before anyone else."},
+  {th:"แอบคาบปลาทั้งตัวหนีไปใต้โต๊ะ",en:"Steal the whole fish and hide under the table",fx:{happy:8,bond:-4,health:2},resTh:"มื้อนั้นทาสกินแต่ผัก แต่ก็เล่าเรื่องนี้ให้ทุกคนฟังอีกหลายปี",resEn:"Your human eats only vegetables that night, and tells the story for years."}
+ ]},
+{id:'bent_foodie_diet',cat:8,minM:30,maxM:260,once:true,notAbandoned:true,weight:3,reqFlag:c=>c.shaped==='foodie',
+ th:{title:"ถึงเวลาลดน้ำหนัก",desc:"หมอบอกว่าคุณเริ่มอ้วน ทาสเลยเปลี่ยนเป็นอาหารสูตรลดน้ำหนัก"},
+ en:{title:"Diet Time",desc:"The vet says you're getting chubby, so your human switches to diet food."},
+ choices:[
+  {th:"ยอมกินโดยดีพร้อมทำหน้าเศร้า",en:"Eat it with a tragic face",fx:{health:8,happy:-4},resTh:"สามเดือนต่อมาคุณกระโดดขึ้นตู้เย็นได้อีกครั้ง",resEn:"Three months later you can jump onto the fridge again."},
+  {th:"ร้องประท้วงหน้าชามตอนตีห้าทุกวัน",en:"Protest at the bowl at 5 a.m. every day",fx:{happy:3,health:2,bond:-3},resTh:"ทาสยอมผสมอาหารเก่าครึ่งหนึ่ง ทั้งบ้านได้นอนต่อ",resEn:"Your human mixes in half the old food, and the whole house gets to sleep again."}
+ ]},
+{id:'bent_foodie_market',cat:8,minM:8,maxM:260,once:true,earthOnly:true,weight:3,reqFlag:c=>c.shaped==='foodie',
+ th:{title:"กลิ่นตลาดเช้า",desc:"ลมพัดกลิ่นแผงปลาจากตลาดเช้าใน{city}มาถึงหน้าบ้าน"},
+ en:{title:"Morning Market Smells",desc:"The breeze carries the smell of the fish stalls at the {city} morning market right to your door."},
+ choices:[
+  {th:"ตามกลิ่นไปจนถึงแผงปลา",en:"Follow your nose to the fish stall",fx:{happy:7,health:-1},memory:true,resTh:"แม่ค้าใจดีแบ่งหัวปลาให้ แล้วคุณก็กลายเป็นขาประจำทุกเช้า",resEn:"The kind fishmonger shares a fish head, and you become a regular every morning."},
+  {th:"นั่งรอหน้าประตูจนทาสหิ้วถุงกลับมา",en:"Wait at the door until your human comes back with bags",fx:{bond:5,happy:3},resTh:"ทาสงงว่าคุณรู้ได้ยังไงว่าวันนี้ซื้อปลามา",resEn:"Your human can't work out how you knew they bought fish today."}
+ ]},
 ];
 /* events with several scenes: the first scene doubles as the event's own text */
 for (const e of EVENTS) if (e.variants && e.variants.length && !e.th) Object.assign(e, { th: e.variants[0].th, en: e.variants[0].en, choices: e.variants[0].choices });
@@ -2837,7 +3001,7 @@ const AudioFX = {
   }
 };
 /* ===== ENGINE ===== */
-const VERSION = '1.1', STAGE = '', BUILT = 'Built by SR';
+const VERSION = '1.3', STAGE = 'draft', BUILT = 'Built by SR';
 /* Where people who see a shared card can play. Change this one line if the game moves (for example to a public link). Empty hides the QR. */
 // The share card's link and QR: the GitHub Pages address when the game runs there, otherwise the Claude link
 const GAME_URL = (() => { try { const L = window.location; if (L && L.protocol === 'https:' && /\.github\.io$/.test(L.hostname)) return L.origin + L.pathname.replace(/index\.html$/, ''); } catch (e) { } return 'https://claude.ai/artifact/7Ztwn2FpzDkqnj3fA6tDGc'; })();
@@ -3200,7 +3364,7 @@ const T = {
     title1: 'เพียงแมวตัวหนึ่ง', title2: 'บนโลกใบนี้', fullTitle: 'เพียงแมวตัวหนึ่งบนโลกใบนี้', tagline: 'แมวบนโลกมีราว 600 ล้านตัว และหนึ่งในนั้นกำลังจะเป็นคุณ',
     howto: 'ไม่มีแพ้ ไม่มีชนะ มีแค่หนึ่งชีวิตให้ใช้อย่างคุ้มค่า', newLife: '🐾 เริ่มชีวิตใหม่', pastLives: '📜 ชาติก่อน', catdex: '📖 สมุดสะสม',
     statsBtn: '📊 สถิติการเล่น', statsTitle: '📊 สถิติการเล่น', statsNote: 'ตัวเลขทั้งหมดเก็บไว้ในเครื่องนี้เท่านั้น ไม่ได้ส่งไปที่ไหน กดคัดลอกเพื่อส่งให้ผู้สร้างเกมได้', statsCopy: '📋 คัดลอกสถิติ', stSessions: 'เปิดเกม', stTimes: 'ครั้ง', stLives: 'เริ่มชีวิต / เล่นจนจบ', stAvgAge: 'อายุแมวเฉลี่ยที่เล่นจบ', stEvents: 'เหตุการณ์ที่เคยเจอ', stRepeats: 'เหตุการณ์ทั้งหมดที่เกิด', stRepeatOf: 'เจอซ้ำ', stTop: 'เจอบ่อยที่สุด', stCountries: 'ประเทศที่เคยไป', stShares: 'แชร์การ์ด', stCopies: 'คัดลอก', stCards: 'บันทึกการ์ด', stSkips: 'กดข้าม', stPets: 'ลูบแมว', stFirst: 'เล่นครั้งแรก',
-    statLives: 'ชาติที่ผ่านมา', statBreeds: 'สายพันธุ์', statCities: 'เมือง',
+    statLives: 'ชาติที่ผ่านมา', statBreeds: 'สายพันธุ์', statCities: 'เมือง', hnPast: '📜 ชาติก่อน', hnStats: '📊 สถิติ',
     originTitle: 'จะไปเกิดที่ไหนดี?', modeRandom: '🎲 สุ่มทั่วโลก (235)', modeChoose: '📍 เลือกเมืองเอง',
     randomHint: 'โลกจะสุ่มเมืองให้คุณจาก 235 เมือง ได้แก่ เมืองหลวงของประเทศสมาชิก UN 193 แห่ง และเมืองใหญ่อีก 42 แห่ง',
     orPick: 'หรือเลือกเมืองที่อยากเกิด', allRegions: 'ทั้งหมด', bornRandom: '🎲 เกิดแบบสุ่ม!', creditsEnd: '— จบ —', spaceTease: '🚀 มีความลับรออยู่ เมื่อแมวของคุณเกิดครบ {t} เมือง ({n}/{t})', spaceNext: '🚀 ดาวถัดไปจะเปิดเมื่อแมวของคุณเกิดครบ {t} เมือง ({n}/{t})', rk_newT: '🚀 เปิดดาวใหม่แล้ว', rk_landed: '🛬 บูสเตอร์กลับมาจอดแล้ว', body_moon: 'ดวงจันทร์', body_orbit: 'สถานีวงโคจรโลก', body_mars: 'ดาวอังคาร', body_europa: 'ยูโรปา', body_titan: 'ไททัน', andWord: ' และ', bornOnWorld: '🚀 เกิดบน{w}', shareMsgSpace: '🚀 {name} เกิดบน{w} และใช้ชีวิตแมว {age} ที่{city}', cardSubSpace: 'หนึ่งในแมวไม่กี่ตัวที่เกิดนอกโลก', spaceOpenNote: '🚀 โหมดนอกโลกเปิดแล้ว เริ่มชีวิตใหม่แล้วเลือกปุ่ม 🚀 นอกโลก', rk_unlockT: '🚀 ปลดล็อกโหมดลับแล้ว', rk_unlockS: 'แมวของคุณเกิดมาแล้ว {n} เมืองบนโลก ตอนนี้ไปเกิดที่{w}ได้แล้ว ที่ปุ่ม 🚀 นอกโลก', rk_launch: '🚀 ปล่อยตัว!', rk_to: 'ปลายทาง: {city}', rk_arrive: 'ถึงแล้ว: {city}', rk_skip: 'แตะเพื่อข้าม', bornSpace: '🚀 สุ่มเกิดนอกโลก!', modeSpace: '🚀 นอกโลก', spaceHint: 'โหมดลับ: เปิดแล้ว {n} จาก {t} เมืองนอกโลก สุ่มให้ หรือแตะเลือกเมืองเองก็ได้', dexSpace: '🚀 นอกโลก', bornAt: '✨ เกิดที่ {city}!', changePlace: '📍 เปลี่ยนที่เกิด', rerollSame: '🔄 สุ่มแมวใหม่', randomHintShort: 'ตอนนี้: สุ่มจาก 235 เมืองทั่วโลก แตะชื่อเมืองด้านล่างถ้าอยากเลือกเอง',
@@ -3222,7 +3386,7 @@ const T = {
     cause_conflict: 'จากไปในวันที่บ้านเมืองไม่สงบ',
     need_sick: '🤒 ป่วยหนัก ต้องพักกับกอด', lifeSpan: '⏳ ถ้าสุขภาพเป็นแบบนี้ คาดว่าจะอยู่ได้ราว {y} ปี{tr}', lifeSpanRisk: ' · ⚠️ ป่วยหนัก เสี่ยงตายทุกเดือน', toastDanger: '⚠️ {name} ป่วยหนัก ให้งีบกับกอดเยอะๆ', need_tired: '😴 ง่วง อยากงีบ', need_full: '🐟 อิ่มเกินแล้ว', need_restless: '⚡ พลังล้น อยากเล่น', need_lonely: '💕 เหงา อยากให้กอด', need_bored: '🥱 เบื่อ อยากเล่น', need_ok: '😺 สบายดี',
     toastTooTired: '{name} เหนื่อยเกินกว่าจะวิ่งแล้ว ให้งีบก่อนนะ', toastNotSleepy: '{name} ยังไม่ง่วงเลย', toastFull: '{name} อิ่มเกินไปแล้ว ขนมเยอะไปไม่ดีต่อสุขภาพ', toastSame: '{name} เริ่มเบื่อทำแบบเดิมซ้ำๆ ลองอย่างอื่นบ้าง',
-    mashToast: '⌨️ {name} มองคุณแบบงง ๆ นั่นมันงานของแมวนะ', optBtn: '⚙️ ตั้งค่า', optTitle: '⚙️ ตั้งค่า', eraLabel: 'แสดงปีเป็น', eraBE: 'พ.ศ.', eraCE: 'ค.ศ.', eraHint: 'ปีนี้จะแสดงเป็น {y}',
+    mashToast: '⌨️ {name} มองคุณแบบงง ๆ นั่นมันงานของแมวนะ', optBtn: '⚙️ ตั้งค่า', optTitle: '⚙️ ตั้งค่า', bentLog: '{name} โตมาเป็นแมว{trait} จากสิ่งที่คุณทำให้ทุกวัน', bentToast: '{name} โตมาเป็นแมว{trait}แล้ว เพราะสิ่งที่คุณทำให้ทุกวัน', bentNone: '🌱 นิสัยยังไม่ชัด', bentGrow: '🌱 นิสัย', bentChip: 'นิสัย{trait}', bentLvToast: '{name} เป็นแมว{trait} Lv{lv} แล้ว: {perk}', bentLvLog: '{name} เป็นแมว{trait} Lv{lv}', appLabel: 'เล่นแบบแอป', appInstall: '📲 ติดตั้งเป็นแอป', appHintMenu: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก" เกมจะเปิดเต็มจอและเล่นได้แม้ไม่มีเน็ต', appHintIOS: 'ใน Safari กดปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" เกมจะเปิดเต็มจอ แอปบน iPhone เก็บเซฟแยกจาก Safari จึงควรกด 💾 ส่งออกเซฟ ก่อนติดตั้ง แล้วนำเข้าในแอป', appHintIOSNew: 'แอปบน iPhone เก็บเซฟแยกจาก Safari ถ้าเคยเล่นใน Safari ให้ส่งออกเซฟจากที่นั่น แล้วกด 📥 นำเข้าเซฟ ที่นี่', appNudge: '📲 ติดตั้งเกมเป็นแอปได้ที่ ⚙️ ตั้งค่า เปิดเต็มจอและเล่นได้แม้ไม่มีเน็ต', undoBtn: '↩️ กู้คืนเซฟก่อนนำเข้า ({d})', undoAsk: 'กลับไปใช้เซฟที่มีก่อนนำเข้าเมื่อ {d}? เซฟปัจจุบันจะถูกแทนที่', undoDone: '✓ กู้คืนเซฟเดิมแล้ว', appHintFramed: 'เปิดเกมจากหน้าเว็บของเกมโดยตรง จึงจะติดตั้งเป็นแอปได้', appHintOn: '✓ ตอนนี้เล่นแบบแอปอยู่ เปิดได้แม้ไม่มีเน็ต', appInstalledToast: '📲 ติดตั้งแล้ว เปิดจากหน้าจอหลักได้เลย', saveLabel: 'สำรองความคืบหน้า', saveOut: '💾 ส่งออกเซฟ', saveIn: '📥 นำเข้าเซฟ', saveHint: 'เซฟเก็บอยู่ในเบราว์เซอร์นี้เท่านั้น ส่งออกเป็นไฟล์ไว้ก่อนล้างข้อมูลหรือย้ายเครื่อง แล้วนำเข้าที่เครื่องใหม่', saveAsk: 'แทนที่ความคืบหน้าในเครื่องนี้ ({a} ชาติ, {b} เมือง) ด้วยเซฟจากไฟล์ ({c} ชาติ, {d} เมือง)?', saveYes: 'แทนที่', saveNo: 'ยกเลิก', saveBad: 'ไฟล์นี้ไม่ใช่เซฟของเกมนี้', saveDone: '✓ นำเข้าเซฟแล้ว', saveOutDone: '✓ ส่งออกเซฟแล้ว', saveBlocked: 'เบราว์เซอร์นี้ไม่ให้เก็บข้อมูล จึงนำเข้าเซฟไม่ได้', eraLabel: 'แสดงปีเป็น', eraBE: 'พ.ศ.', eraCE: 'ค.ศ.', eraHint: 'ปีนี้จะแสดงเป็น {y}',
     health: 'สุขภาพ', happy: 'ความสุข', bond: 'ความผูกพัน', energy: 'พลังงาน',
     nuzzle: 'คลอเคลีย', nap: 'งีบ', zoomies: 'ซูมมี่ส์', treat: 'ขอขนม', forage: 'หาของกิน',
     logTitle: 'บันทึกชีวิต', paused: 'หยุดชั่วคราว', autoBtn: 'ออโต้', autoAria: 'ออโต้: ข้ามไปเหตุการณ์ถัดไปและไปต่อเอง', toastAutoOn: 'ออโต้: เปิด เกมจะข้ามไปเหตุการณ์ถัดไปเอง', toastAutoOff: 'ออโต้: ปิด', evTimer: 'สุ่มเลือกให้ใน {n} วินาที', evTimedOut: '⏱ หมดเวลา สุ่มเลือกให้แล้ว', autoNext: 'ไปต่อเองใน {n} วินาที', ambOn: 'เสียงฉาก: เปิด', ambOff: 'เสียงฉาก: ปิด', ambAria: 'เปิดหรือปิดเสียงฉาก (ฝน นก ถนน)', pause: '⏸ พัก', play: '▶ เล่นต่อ',
@@ -3251,7 +3415,7 @@ const T = {
     title1: 'Just One Cat', title2: 'in This World', fullTitle: 'Just One Cat in This World', tagline: 'There are roughly 600 million cats on Earth. One of them is about to be you.',
     howto: 'No winning, no losing. Just one life to live well.', newLife: '🐾 Begin a new life', pastLives: '📜 Past Lives', catdex: '📖 Catdex',
     statsBtn: '📊 Play stats', statsTitle: '📊 Play stats', statsNote: 'These numbers stay on this device and are never sent anywhere. Copy them to send to the game maker.', statsCopy: '📋 Copy stats', stSessions: 'Times opened', stTimes: '', stLives: 'Lives started / finished', stAvgAge: 'Average age at the end', stEvents: 'Events discovered', stRepeats: 'Events played', stRepeatOf: 'repeats', stTop: 'Most frequent', stCountries: 'Countries visited', stShares: 'Card shares', stCopies: 'copies', stCards: 'cards saved', stSkips: 'Skips', stPets: 'pets', stFirst: 'First played',
-    statLives: 'Lives lived', statBreeds: 'Breeds', statCities: 'Cities',
+    statLives: 'Lives lived', statBreeds: 'Breeds', statCities: 'Cities', hnPast: '📜 Past Lives', hnStats: '📊 Stats',
     originTitle: 'Where will you be born?', modeRandom: '🎲 Anywhere on Earth (235)', modeChoose: '📍 Pick a city',
     randomHint: 'The world picks one of 235 cities for you: the capitals of all 193 UN member states plus 42 major cities.',
     orPick: 'or pick the city you want to be born in', allRegions: 'All', bornRandom: '🎲 Be born anywhere!', bornSpace: '🚀 Be born off-world!', creditsEnd: '— The End —', spaceTease: '🚀 A secret opens when your cats have been born in {t} cities ({n}/{t})', spaceNext: '🚀 The next world opens when your cats have been born in {t} cities ({n}/{t})', rk_newT: '🚀 A new world is open', rk_landed: '🛬 The booster landed', body_moon: 'the Moon', body_orbit: 'an orbital station', body_mars: 'Mars', body_europa: 'Europa', body_titan: 'Titan', andWord: ' and', bornOnWorld: '🚀 Born on {w}', shareMsgSpace: '🚀 {name} was born on {w} and lived {age} as a cat in {city}.', cardSubSpace: 'One of the few cats born off Earth', spaceOpenNote: '🚀 Off-world mode is open. Start a new life and pick 🚀 Off-world.', rk_unlockT: '🚀 Secret mode unlocked', rk_unlockS: 'Your cats have been born in {n} cities on Earth. Now you can be born on {w} with the 🚀 Off-world button.', rk_launch: '🚀 Liftoff!', rk_to: 'Destination: {city}', rk_arrive: 'Arrived: {city}', rk_skip: 'Tap to skip', modeSpace: '🚀 Off-world', spaceHint: 'Secret mode: {n} of {t} off-world cities are open. Get a random one, or tap a city to choose.', dexSpace: '🚀 Off-world', bornAt: '✨ Be born in {city}!', changePlace: '📍 Change birthplace', rerollSame: '🔄 New cat', randomHintShort: 'Now: a random pick from 235 cities. Tap a city below to choose instead.',
@@ -3273,7 +3437,7 @@ const T = {
     cause_conflict: 'Passed in a time of war',
     need_sick: '🤒 Very sick, needs rest and cuddles', lifeSpan: '⏳ At this health, expected to live about {y} years{tr}', lifeSpanRisk: ' · ⚠️ Very sick: at risk every month', toastDanger: '⚠️ {name} is very sick. Naps and cuddles help', need_tired: '😴 Sleepy, wants a nap', need_full: '🐟 Too full', need_restless: '⚡ Bursting to play', need_lonely: '💕 Lonely, wants cuddles', need_bored: '🥱 Bored, wants play', need_ok: '😺 Content',
     toastTooTired: '{name} is too tired to run. A nap first.', toastNotSleepy: "{name} isn't sleepy yet", toastFull: "{name} is too full. Too many treats isn't healthy.", toastSame: '{name} is getting bored of the same thing. Try something else.',
-    mashToast: '⌨️ {name} stares at you. Walking on keyboards is a cat job.', optBtn: '⚙️ Options', optTitle: '⚙️ Options', eraLabel: 'Show years in', eraBE: 'BE (Buddhist Era)', eraCE: 'CE (Common Era)', eraHint: 'This year will show as {y}',
+    mashToast: '⌨️ {name} stares at you. Walking on keyboards is a cat job.', optBtn: '⚙️ Options', optTitle: '⚙️ Options', bentLog: '{name} grew into {trait}, shaped by what you did every day', bentToast: '{name} has grown into {trait}, because of what you did every day', bentNone: '🌱 Nature: still forming', bentGrow: '🌱 Nature', bentChip: '{trait}', bentLvToast: '{name} is now a Lv{lv} {trait}: {perk}', bentLvLog: '{name} became a Lv{lv} {trait}', appLabel: 'Play as an app', appInstall: '📲 Install as an app', appHintMenu: 'Open your browser menu and choose "Install app" or "Add to Home screen". The game opens full screen and works offline.', appHintIOS: 'In Safari, tap Share, then "Add to Home Screen". The game opens full screen. On iPhone the app keeps its save apart from Safari, so tap 💾 Export save first, then import it in the app.', appHintIOSNew: 'On iPhone the app keeps its save apart from Safari. If you played in Safari, export your save there, then tap 📥 Import save here.', appNudge: '📲 You can install the game as an app in ⚙️ Options: full screen, and it works offline', undoBtn: '↩️ Restore the save from before the import ({d})', undoAsk: 'Go back to the save you had before the import on {d}? The current save will be replaced.', undoDone: '✓ Previous save restored', appHintFramed: 'Open the game from its own web page to install it as an app.', appHintOn: '✓ Playing as an app. It works offline too.', appInstalledToast: '📲 Installed. Open it from your home screen.', saveLabel: 'Back up your progress', saveOut: '💾 Export save', saveIn: '📥 Import save', saveHint: 'Your save lives only in this browser. Export it to a file before clearing browser data or changing phones, then import it on the new one.', saveAsk: 'Replace the progress on this device ({a} lives, {b} cities) with the save from the file ({c} lives, {d} cities)?', saveYes: 'Replace', saveNo: 'Cancel', saveBad: 'This file is not a save from this game', saveDone: '✓ Save imported', saveOutDone: '✓ Save exported', saveBlocked: 'This browser does not allow saving, so the save cannot be imported', eraLabel: 'Show years in', eraBE: 'BE (Buddhist Era)', eraCE: 'CE (Common Era)', eraHint: 'This year will show as {y}',
     health: 'Health', happy: 'Happiness', bond: 'Bond', energy: 'Energy',
     nuzzle: 'Nuzzle', nap: 'Nap', zoomies: 'Zoomies', treat: 'Treat', forage: 'Forage',
     logTitle: 'Life log', paused: 'Paused', autoBtn: 'Auto', autoAria: 'Auto: skip to the next event and continue on its own', toastAutoOn: 'Auto: on. The game skips to the next event on its own', toastAutoOff: 'Auto: off', evTimer: 'Picks for you in {n} s', evTimedOut: '⏱ Time is up, picked at random', autoNext: 'Continues in {n} s', ambOn: 'Scene sounds: on', ambOff: 'Scene sounds: off', ambAria: 'Turn scene sounds on or off (rain, birds, street)', pause: '⏸ Pause', play: '▶ Play',
@@ -3433,6 +3597,7 @@ function newCat(city) {
     cause: null, ended: false, maxMonths: 264, weather: 'sun', stageSeen: 'kitten'
   };
   c.origin = pickOrigin(coat, city, c.profile); applyOrigin(c); assignStartHome(c);
+  c.ownerPath = rollOwnerPath(c); c.pets = rollPets(); c.bent = { sweet: 0, brave: 0, chill: 0, foodie: 0 }; c.shaped = null;
   c.weather = getWeather(c);
   c.history.push({ ageM: c.ageM, health: c.stats.health, happy: c.stats.happy });
   return c;
@@ -3465,9 +3630,16 @@ function applyFx(c, fx, opt) {
   }
   return d;
 }
+/* 1.3: not every human finds a partner, has a baby or adds pets. Each home gets its own path,
+   so lives stop following the same partner -> baby -> second cat -> dog story. */
+function rollOwnerPath(c) { const a = c.ownerAge0 || 30, r = Math.random(); if (a >= 55) return r < 0.75 ? 'solo' : 'couple'; return r < 0.34 ? 'solo' : r < 0.62 ? 'couple' : 'family'; }
+function rollPets() { const r = Math.random(); return r < 0.35 ? 'none' : r < 0.6 ? 'cat' : r < 0.85 ? 'dog' : 'both'; }
+function pathOk(c, k) { const p = c.ownerPath; if (!p) return true; return k === 'baby' ? p === 'family' : p !== 'solo'; }
+function petOk(c, k) { const p = c.pets; return !p || p === 'both' || p === k; }
 function resetHome(c, keep) {
   const k = keep || {};
   c.companions = { dog: !!k.dog && c.companions.dog, cat2: !!k.cat2 && c.companions.cat2, partner: false, baby: false };
+  c.ownerPath = rollOwnerPath(c); c.pets = rollPets();
 }
 function doAct(c, act) {
   switch (act) {
@@ -3617,6 +3789,10 @@ function drift(c) {
   if (s.energy < 15) dh -= 0.6;
   if (s.happy < 20) dh -= 0.5;
   if (s.happy > 75 && s.bond > 60) dh += 0.25;
+  /* 1.3: a cat that only sleeps gets soft, a cat that plays stays fit (so napping all day is not the best way to live) */
+  if (s.energy > 85) dh -= 0.3;
+  if ((c.exercise || 0) > 0.5) dh += 0.22;
+  c.exercise = (c.exercise || 0) * 0.6;
   /* Energy now drains: a cat that plays a lot needs naps. A very tired cat dozes a little on its own. */
   let de = st === 'kitten' ? -2.4 : st === 'young' ? -2.1 : st === 'adult' ? -1.8 : -1.0;
   if (c.abandoned) de -= 0.8;
@@ -3647,7 +3823,7 @@ function catNeed(c) {
   const s = c.stats;
   if (s.health < 35) return 'sick';
   if (s.energy < 25) return 'tired';
-  if ((c.treatLoad || 0) > 2.6) return 'full';
+  if ((c.treatLoad || 0) > treatCap(c)) return 'full';
   if (s.energy > 85) return 'restless';
   if (!c.abandoned && s.bond < 40) return 'lonely';
   if (s.happy < 40) return 'bored';
@@ -3771,6 +3947,8 @@ function oddsText(o, L) {
 function chooseEvent(i, timedOut) {
   const c = state.cat, ev = state.ev; if (!ev || state.evPhase !== 'choose') return;
   const ch = ev.choices[i]; if (!ch) return;
+  let bentGot = null;
+  if (!timedOut) { const bk = choiceBent(ch); if (bk && addBent(c, bk, BENT_CHOICE_PTS[bk])) bentGot = { k: bk, n: BENT_CHOICE_PTS[bk] }; }
   let out = ch, rolled = null;
   const odds = choiceOdds(c, ch);
   if (ch.roll) { rolled = Math.random() < (odds ? odds.p : 0.5); out = rolled ? ch.roll.ok : ch.roll.fail;
@@ -3795,7 +3973,7 @@ function chooseEvent(i, timedOut) {
     if (k && !(act && OWNER_CHANGE_ACTS.has(act)) && setOwnerState(c, k)) ownerSet = k; }
   if (out.memory || ch.memory || ev.megaDrama || ev.big) c.memories.push({ th: fmt(ev.th.title, c, 'th'), en: fmt(ev.en.title, c, 'en'), icon: CAT_ICON[ev.cat] || '⭐', ageM: c.ageM });
   addLog(c, fmt(ev.th.title, c, 'th') + ': ' + fmt(out.resTh, c, 'th'), fmt(ev.en.title, c, 'en') + ': ' + fmt(out.resEn, c, 'en'));
-  state.evPhase = 'result'; state.evOut = { ch, out, d, rolled, choiceIdx: i, odds, ownerSet, timedOut: !!timedOut }; state.evResultAt = performance.now(); state.evDeadline = 0;
+  state.evPhase = 'result'; state.evOut = { ch, out, d, rolled, choiceIdx: i, odds, ownerSet, timedOut: !!timedOut, bentGot }; state.evResultAt = performance.now(); state.evDeadline = 0;
   if (timedOut) { achN('timeouts'); achCheck('choose', c); }
   saveCurrent();
   const sum = Object.values(d).reduce((a, b) => a + b, 0);
@@ -3826,11 +4004,64 @@ function continueEvent() {
 /* ---------- Actions ---------- */
 const ACTIONS = {
   nuzzle: { fx: { bond: 3, happy: 1 }, street: { bond: 1, happy: 2 }, sfx: 'purr', emo: '💕' },
-  nap: { fx: { energy: 14, health: 1 }, street: { energy: 11 }, sfx: 'yawn', emo: '💤' },
+  nap: { fx: { energy: 14, health: 0.3 }, street: { energy: 11 }, sfx: 'yawn', emo: '💤' },
   zoomies: { fx: { happy: 6, energy: -10 }, street: { happy: 4, energy: -10 }, sfx: 'zoom', emo: '⚡' },
   treat: { fx: { happy: 3, bond: 1, health: -0.5 }, street: { health: 1.5, happy: 1, energy: -2 }, sfx: 'nom', emo: '🐟' }
 };
+/* ---------- 1.3: what the player does shapes who the cat becomes ----------
+   Each of the four actions, and each choice the player makes on purpose (not a timed-out pick), adds to one
+   leaning. The first to reach BENT_AT becomes the cat's own nature for this life and opens events no other life sees. */
+const BENTS = {
+  sweet: { emo: '🥰', th: 'ขี้อ้อน', en: 'sweetheart', enA: 'a sweetheart', act: 'nuzzle', perkTh: 'ลูบแล้วสนิทกันเร็วขึ้น', perkEn: 'Nuzzles build your bond faster' },
+  brave: { emo: '🦁', th: 'ใจกล้า', en: 'daredevil', enA: 'a daredevil', act: 'zoomies', perkTh: 'วิ่งเล่นแล้วเหนื่อยน้อยลง', perkEn: 'Zoomies tire you less' },
+  chill: { emo: '😌', th: 'สายชิล', en: 'easygoing', enA: 'an easygoing cat', act: 'nap', perkTh: 'งีบแล้วหายเหนื่อยเร็วขึ้น', perkEn: 'Naps restore more energy' },
+  foodie: { emo: '🍣', th: 'สายกิน', en: 'foodie', enA: 'a foodie', act: 'treat', perkTh: 'กินขนมได้มากขึ้นก่อนจะอิ่ม', perkEn: 'You can enjoy more treats before you are full' }
+};
+const BENT_AT = 16, BENT_OF_ACT = { nuzzle: 'sweet', zoomies: 'brave', nap: 'chill', treat: 'foodie' }, BENT_ACT_PTS = { nuzzle: 1, zoomies: 1, nap: 1, treat: 2 };
+/* after the nature forms it keeps growing: level 2 and 3 make its own action better, so the buttons matter all life */
+const BENT_LV = [BENT_AT, 40, 72];
+function bentLevel(c) { if (!c || !c.shaped) return 0; const p = (c.bent && c.bent[c.shaped]) || 0; return p >= BENT_LV[2] ? 3 : p >= BENT_LV[1] ? 2 : 1; }
+/* fun and warmth choices are common in the stories, rest and food ones rare, so a choice counts by how rare it is */
+const BENT_CHOICE_PTS = { sweet: 2, brave: 1.2, chill: 4, foodie: 4 };
+function choiceBent(ch) {
+  if (!ch) return null;
+  if (ch.roll || (ch.outcomes && ch.outcomes.length > 1)) return 'brave';
+  if (/กิน|ขนม|ปลา|อาหาร/.test(ch.th || '')) return 'foodie';
+  const f = ch.fx || {}, b = f.bond || 0, h = f.happy || 0, r = Math.max(0, f.energy || 0) + Math.max(0, f.health || 0);
+  const top = Math.max(b, h, r); if (top < 3) return null;
+  return top === b ? 'sweet' : top === r ? 'chill' : 'brave';   // warmth, rest, or fun and mischief
+}
+function bentLead(c) { const b = c && c.bent; if (!b) return null; let k = null; for (const x in BENTS) if ((b[x] || 0) > 0 && (!k || b[x] > b[k])) k = x; return k; }
+function addBent(c, k, n) {
+  if (!c || c.ended || !k || !BENTS[k]) return 0;
+  if (c.shaped && k !== c.shaped) return 0;
+  c.bent = c.bent || {}; const lv0 = bentLevel(c); c.bent[k] = (c.bent[k] || 0) + n;
+  const B = BENTS[k];
+  if (!c.shaped) {
+    if (c.bent[k] < BENT_AT) return n;
+    c.shaped = k; c.flags.shapedAt = c.ageM;
+    c.memories.push({ th: 'โตมาเป็นแมว' + B.th, en: 'Grew into ' + B.enA, icon: B.emo, ageM: c.ageM });
+    addLog(c, B.emo + ' ' + fmt(T.th.bentLog.split('{trait}').join(B.th), c, 'th'), B.emo + ' ' + fmt(T.en.bentLog.split('{trait}').join(B.enA), c, 'en'));
+    toast(B.emo + ' ' + fmt(t('bentToast', { trait: state.lang === 'th' ? B.th : B.enA }), c));
+    AudioFX.sfx('chime'); return n;
+  }
+  const lv = bentLevel(c);
+  if (lv > lv0) {
+    const vars = L => ({ trait: L === 'th' ? B.th : B.en, lv: String(lv), perk: L === 'th' ? B.perkTh : B.perkEn });
+    addLog(c, B.emo + ' ' + fmt(T.th.bentLvLog.split('{trait}').join(B.th).split('{lv}').join(String(lv)), c, 'th'), B.emo + ' ' + fmt(T.en.bentLvLog.split('{trait}').join(B.en).split('{lv}').join(String(lv)), c, 'en'));
+    if (lv === 3) c.memories.push({ th: 'แมว' + B.th + 'ระดับตำนาน', en: 'A legendary ' + B.en, icon: B.emo, ageM: c.ageM });
+    toast(B.emo + ' ' + fmt(t('bentLvToast', vars(state.lang)), c)); AudioFX.sfx('chime');
+  }
+  return n;
+}
+function bentPill(c) {
+  if (!c) return '';
+  if (c.shaped) { const B = BENTS[c.shaped], lv = bentLevel(c), p = Math.floor(c.bent[c.shaped] || 0); return B.emo + ' ' + (state.lang === 'th' ? B.th : B.en) + ' Lv' + lv + (lv < 3 ? ' · ' + p + '/' + BENT_LV[lv] : ''); }
+  const k = bentLead(c); if (!k) return t('bentNone');
+  return t('bentGrow') + ' ' + BENTS[k].emo + ' ' + Math.min(BENT_AT - 1, Math.floor(c.bent[k])) + '/' + BENT_AT;
+}
 /* Each action gets less effective if repeated (fatigue fades month by month), so variety and timing matter. */
+function treatCap(c) { const lv = c && c.shaped === 'foodie' ? bentLevel(c) : 0; return lv >= 3 ? 4 : lv >= 2 ? 3.3 : 2.6; }
 function actionFx(c, kind) {
   const a = ACTIONS[kind], base = c.abandoned ? a.street : a.fx, s = c.stats;
   c.fatigue = c.fatigue || {};
@@ -3838,11 +4069,16 @@ function actionFx(c, kind) {
   const fx = {};
   for (const k in base) fx[k] = base[k] < 0 && k === 'energy' ? base[k] : base[k] * mult;
   if (kind === 'zoomies' && fx.happy) fx.happy *= clamp(s.energy / 60, 0.4, 1.2);
+  { const lv = c.shaped && BENTS[c.shaped].act === kind ? bentLevel(c) : 0;   /* 1.3: the nature's own action gets better at Lv2 and Lv3 */
+    if (lv >= 2) { const m = lv === 3 ? 1 : 0.5;
+      if (kind === 'zoomies' && fx.energy) fx.energy *= 1 - 0.3 * (1 + m) / 1.5;
+      if (kind === 'nap' && fx.energy) fx.energy *= 1 + 0.25 * (1 + m) / 1.5;
+      if (kind === 'nuzzle' && fx.bond) fx.bond *= 1 + 0.3 * (1 + m) / 1.5; } }
   if (kind === 'nap' && s.energy > 85) { for (const k in fx) fx[k] = 0; fx.health = 0.3; }
-  if (kind === 'treat' && !c.abandoned && (c.treatLoad || 0) > 2.6) { fx.happy = 0.5; fx.bond = 0.3; fx.health = -1.5; }
+  if (kind === 'treat' && !c.abandoned && (c.treatLoad || 0) > treatCap(c)) { fx.happy = 0.5; fx.bond = 0.3; fx.health = -1.5; }
   if (kind === 'nuzzle' && s.energy < 20 && !c.abandoned) fx.happy = (fx.happy || 0) - 1;
   if (s.health < 40) { /* rest and comfort help a sick cat get better */
-    if (kind === 'nap' && s.energy <= 85) fx.health = (fx.health || 0) + (c.abandoned ? 1.5 : 2.5) * mult;
+    if (kind === 'nap' && s.energy <= 85) fx.health = (fx.health || 0) + (c.abandoned ? 1.2 : 1.8) * mult;
     if (kind === 'nuzzle' && !c.abandoned) fx.health = (fx.health || 0) + 0.8 * mult;
     if (kind === 'zoomies') fx.health = (fx.health || 0) - 1;
   }
@@ -3860,11 +4096,13 @@ function doCatAction(kind) {
   state.cdUntil = now + 2200;
   const r = actionFx(c, kind);
   if (kind === 'nap' && c.stats.energy > 85) toast(t('toastNotSleepy', { name: nameOf(c) }));
-  else if (kind === 'treat' && !c.abandoned && (c.treatLoad || 0) > 2.6) toast(t('toastFull', { name: nameOf(c) }));
+  else if (kind === 'treat' && !c.abandoned && (c.treatLoad || 0) > treatCap(c)) toast(t('toastFull', { name: nameOf(c) }));
   else if (r.mult < 0.55) toast(t('toastSame', { name: nameOf(c) }));
   else if (kind === 'zoomies' && isNight() && !c.abandoned && c.scene !== 'street') toast(t('toastNightZoom', { name: nameOf(c) }));
   else if (kind === 'nap' && isNight()) toast(t('toastNightNap', { name: nameOf(c) }));
   applyFx(c, r.fx);
+  if (r.mult >= 0.55) addBent(c, BENT_OF_ACT[kind], BENT_ACT_PTS[kind]);
+  if (kind === 'zoomies' && c.stats.energy > 25) c.exercise = Math.min(3, (c.exercise || 0) + 1);
   c.fatigue[kind] = (c.fatigue[kind] || 0) + 1;
   if (kind === 'treat' && !c.abandoned) c.treatLoad = (c.treatLoad || 0) + 1;
   saveCurrent();
@@ -3872,7 +4110,7 @@ function doCatAction(kind) {
   if (c.scene !== 'street') {
     if (kind === 'nuzzle') setReaction('pet', 4200, petterOf(c));
     else if (kind === 'zoomies') setReaction(isNight() && c.scene !== 'palace' ? 'angry' : 'laugh', 3200);
-    else if (kind === 'treat') setReaction((c.treatLoad || 0) > 2.6 ? 'worried' : 'cheer', 3000);
+    else if (kind === 'treat') setReaction((c.treatLoad || 0) > treatCap(c) ? 'worried' : 'cheer', 3000);
     else if (kind === 'nap') setReaction(isNight() ? 'sleep' : 'happy', 2600);
   }
   const sc = state.sc;
@@ -5199,6 +5437,8 @@ function showScreen(name) {
   if (state.screen === 'life' && name !== 'life') saveCurrent();
   if (name === 'home') { renderHome(); AudioFX.setMood('young'); if (AudioFX.ctx) AudioFX.startBgm(); }
   try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
+  try { const a = $(map[name]); if (a) a.scrollTop = 0; } catch (e) { }
+  fitSoon();
 }
 function applyLang() {
   document.documentElement.lang = state.lang;
@@ -5221,6 +5461,42 @@ function renderTopbar() {
   $('dexCountTop').textContent = String(dexCounts().breeds);
   $('verBadge').textContent = 'v' + VERSION; $('footVer').textContent = VERSION_LABEL;
 }
+/* 1.1.2: on a phone, size each one-screen page to the screen: find the largest --fit at which nothing spills.
+   A page that cannot fit even at the smallest size scrolls inside itself, never the whole page. */
+const FIT = { home: ['scrHome', 0.6, 1.2], origin: ['scrOrigin', 1, 1], birth: ['scrBirth', 0.55, 1], life: ['scrLife', 0.7, 1] };
+/* the scene always fills the width; to save height it trims up to 30% off its top and bottom (object-fit: cover) */
+const SCENE_MIN = 0.7, SCENE_POS_Y = 0.6;
+let fitBusy = false, fitQueued = false;
+function fitPhone() { try { return !!(window.matchMedia && window.matchMedia('(max-width:500px)').matches); } catch (e) { return false; } }
+function fitScreen() {
+  const f = FIT[state.screen]; if (!f || fitBusy) return; const sc = $(f[0]);
+  if (!sc || !sc.style || typeof sc.style.setProperty !== 'function') return;
+  const cv = sc.querySelector ? sc.querySelector('canvas.px') : null, ph = fitPhone();
+  const set = v => {
+    sc.style.setProperty('--fit', String(v));
+    if (cv && cv.style && cv.id !== 'birthPortrait') {
+      const w = cv.clientWidth, k = Math.max(SCENE_MIN, Math.min(1, v));
+      cv.style.height = ph && w && cv.width ? Math.round(w * cv.height / cv.width * k) + 'px' : '';
+    }
+  };
+  if (!ph || typeof sc.scrollHeight !== 'number' || !sc.clientHeight) { set(1); return; }
+  fitBusy = true;
+  try {
+    const fits = v => { set(v); return sc.scrollHeight <= sc.clientHeight + 1; };
+    let lo = f[1], hi = f[2];
+    if (fits(hi)) { /* already fits at the largest size */ }
+    else if (!fits(lo)) { set(lo); }
+    else { for (let k = 0; k < 7; k++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; } set(Math.floor(lo * 100) / 100); }
+  } finally { fitBusy = false; }
+}
+function fitSoon() { if (fitQueued) return; fitQueued = true; const go = () => { fitQueued = false; fitScreen(); }; try { requestAnimationFrame(go); } catch (e) { setTimeout(go, 16); } }
+function fitWatch() {
+  if (typeof ResizeObserver !== 'function') return;
+  try {
+    const ro = new ResizeObserver(() => { if (!fitBusy) fitSoon(); });
+    ['.hud', '.meta', '#lifeSpan', '.ctrl', '#scrHome .hero', '.homeacts', '#scrBirth .card', '#scrBirth .facts', '#birthNote', '#scrOrigin .seg', '#randomHint'].forEach(q => document.querySelectorAll(q).forEach(el => ro.observe(el)));
+  } catch (e) { }
+}
 function renderHome() {
   renderResume();
   const d = dexCounts();
@@ -5228,6 +5504,7 @@ function renderHome() {
   $('homeBreeds').textContent = d.breeds + '/' + COATS.length;
   $('homeCities').textContent = d.cities + '/' + CITIES.length;
   $('btnAch').textContent = t('achBtn', { n: String(achCount()), t: String(ACH.length) });
+  fitSoon(); appNudge();
 }
 /* Origin */
 function renderOrigin() {
@@ -5457,6 +5734,7 @@ function renderLife() {
   $('lifeAge').textContent = ageText(c.ageM);
   $('lifeStage').textContent = t('stage_' + lifeStage(c.ageM));
   const P = PERSONAS[c.persona]; $('lifePersona').textContent = P.emo + ' ' + P[state.lang];
+  { const bp = $('lifeBent'); if (bp) { bp.textContent = bentPill(c); bp.classList.toggle('on', !!c.shaped); } }
   { const op = ownerPillText(c), el = $('lifeOwner'); el.textContent = op; el.hidden = !op; }
   { const y = Math.max(Math.ceil(c.ageM / 12), Math.round(personalYears(c))), el = $('lifeSpan'), risk = sickRisk(c) > 0;
     if (state.spanShown != null && y !== state.spanShown) state.spanTrend = y > state.spanShown ? ' ↑' : ' ↓';
@@ -5543,7 +5821,9 @@ function petSceneCat(e) {
   const c = state.cat, sc = state.sc, cv = $('sceneCanvas');
   if (!c || c.ended || !sc || !cv || state.screen !== 'life' || state.ev) return;
   const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return;
-  const x = (e.clientX - r.left) * 240 / r.width, y = (e.clientY - r.top) * 120 / r.height;
+  // the scene may be trimmed top and bottom to fit a phone (object-fit: cover), so undo that when reading the tap
+  const k = Math.max(r.width / 240, r.height / 120), ox = (r.width - 240 * k) / 2, oy = (r.height - 120 * k) * SCENE_POS_Y;
+  const x = (e.clientX - r.left - ox) / k, y = (e.clientY - r.top - oy) / k;
   if (x < sc.x - 6 || x > sc.x + 46 || y < 72) { tapPerson(c, x, y); return; }
   const now = performance.now();
   state.catTaps = (state.catTaps || []).filter(tm => now - tm < 10000); state.catTaps.push(now); achCheck('tap', c);
@@ -5583,7 +5863,7 @@ function renderEvent() {
     const resTxt = (o.rolled === true ? t('luckyRoll') + ' ' : o.rolled === false ? t('unluckyRoll') + ' ' : '') + fmt(L === 'th' ? o.out.resTh : o.out.resEn, c);
     keyTok++; $('evResText').textContent = resTxt;
     if (ev.keys && !o.keysShown) { o.keysShown = true; keyType($('evResText'), resTxt, L, o); }
-    $('evFx').innerHTML = fxChips(o.d) + (o.ownerSet && OWNER_STATES[o.ownerSet] ? (() => { const S = OWNER_STATES[o.ownerSet]; return '<div class="ownnote">' + esc(t('ownerStart', { emo: S.emo, what: S[L], fx: ownerFxText(S), n: String(S.m) })) + '</div>'; })() : '');
+    $('evFx').innerHTML = fxChips(o.d) + (o.bentGot ? '<span class="chip bentchip">' + BENTS[o.bentGot.k].emo + ' ' + esc(t('bentChip', { trait: L === 'th' ? BENTS[o.bentGot.k].th : BENTS[o.bentGot.k].en })) + ' +' + Math.max(1, Math.round(o.bentGot.n)) + '</span>' : '') + (o.ownerSet && OWNER_STATES[o.ownerSet] ? (() => { const S = OWNER_STATES[o.ownerSet]; return '<div class="ownnote">' + esc(t('ownerStart', { emo: S.emo, what: S[L], fx: ownerFxText(S), n: String(S.m) })) + '</div>'; })() : '');
     setTimeout(() => { const b = $('evContinue'); if (b) b.focus(); }, 30);
   }
 }
@@ -5880,6 +6160,106 @@ function saveCard() {
 function tryDownload(url, name) {
   try { const a = document.createElement('a'); a.href = url; a.download = name; a.rel = 'noopener'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 0); } catch (e) { }
 }
+/* ---------- 1.2: play as an app (GitHub Pages: manifest + offline worker next to index.html) ---------- */
+let installEvt = null;
+function appFramed() { try { return window.self !== window.top; } catch (e) { return true; } }
+function appStandalone() { try { return !!((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || (window.navigator && window.navigator.standalone)); } catch (e) { return false; } }
+function appIOS() { try { const u = (window.navigator && navigator.userAgent) || ''; return /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1); } catch (e) { return false; } }
+function renderApp() {
+  const b = $('btnInstall'), h = $('appHint'); if (!b || !h) return;
+  b.hidden = !installEvt || appStandalone();
+  h.textContent = appStandalone() ? t(appIOS() && Store.data && !Store.data.lives.length ? 'appHintIOSNew' : 'appHintOn') : appFramed() ? t('appHintFramed') : installEvt ? '' : t(appIOS() ? 'appHintIOS' : 'appHintMenu');
+  h.hidden = !h.textContent;
+}
+function appInit() {
+  try {
+    window.addEventListener('beforeinstallprompt', e => { try { e.preventDefault(); } catch (x) { } installEvt = e; renderApp(); if (state.screen === 'home') appNudge(); });
+    window.addEventListener('appinstalled', () => { installEvt = null; renderApp(); toast(t('appInstalledToast')); });
+  } catch (e) { }
+  // the offline worker only runs where the game is its own page (not inside the Claude viewer)
+  try {
+    const L = window.location;
+    if (!appFramed() && window.navigator && navigator.serviceWorker && L && (L.protocol === 'https:' || L.hostname === 'localhost'))
+      navigator.serviceWorker.register('sw.js').catch(() => { });
+  } catch (e) { }
+}
+/* 1.3: once a first life has ended, mention (one time only) that the game can be installed */
+function appNudge() {
+  const S = Store.data; if (!S || S.settings.nudged || !S.lives.length || appStandalone() || appFramed() || !(installEvt || appIOS())) return;
+  S.settings.nudged = true; Store.save(); setTimeout(() => toast(t('appNudge')), 1200);
+}
+function appInstall() {
+  const e = installEvt; if (!e || typeof e.prompt !== 'function') return;
+  try { e.prompt(); Promise.resolve(e.userChoice).then(() => { installEvt = null; renderApp(); }, () => { }); } catch (x) { }
+}
+/* ---------- 1.2: save backup. Everything kept on this device goes into one file, and can come back from it ---------- */
+const SAVE_KIND = 'just-one-cat-save';
+function saveBundle() {
+  let cur = null; try { const raw = localStorage.getItem(CUR_KEY); if (raw) cur = JSON.parse(raw); } catch (e) { cur = null; }
+  return { kind: SAVE_KIND, v: 1, ver: VERSION, at: new Date().toISOString(), store: Store.data, cur };
+}
+function exportSave() {
+  const text = JSON.stringify(saveBundle()), name = 'just-one-cat-save-' + todayStr() + '.json';
+  let blob = null; try { blob = new Blob([text], { type: 'application/json' }); } catch (e) { blob = null; }
+  const done = () => toast(t('saveOutDone'));
+  const fallback = () => { try { const url = blob && URL.createObjectURL ? URL.createObjectURL(blob) : 'data:application/json;charset=utf-8,' + encodeURIComponent(text); tryDownload(url, name); if (blob && URL.revokeObjectURL) setTimeout(() => URL.revokeObjectURL(url), 30000); done(); } catch (e) { } };
+  if (state.dl && blob) { state.dl.save({ filename: name, data: blob }).then(done).catch(err => { const c = err && err.code; if (c === 'declined' || c === 'rate_limited') return; fallback(); }); return; }
+  fallback();
+}
+function readSave(text) {
+  let d = null; try { d = JSON.parse(String(text || '')); } catch (e) { return null; }
+  if (!d || typeof d !== 'object' || d.kind !== SAVE_KIND || !d.store || typeof d.store !== 'object' || Array.isArray(d.store)) return null;
+  const lives = Array.isArray(d.store.lives) ? d.store.lives.filter(x => x && x.coatId).length : 0;
+  const cities = d.store.dex && d.store.dex.cities && typeof d.store.dex.cities === 'object' ? Object.keys(d.store.dex.cities).length : 0;
+  return { store: d.store, cur: d.cur && typeof d.cur === 'object' ? d.cur : null, lives, cities };
+}
+/* 1.3: an import keeps the save it replaced, so a wrong file can be undone once */
+const UNDO_KEY = 'cat600m.undo';
+function readUndo() { try { const raw = localStorage.getItem(UNDO_KEY); const u = raw ? JSON.parse(raw) : null; return u && typeof u.store === 'string' ? u : null; } catch (e) { return null; } }
+function renderUndo() {
+  const b = $('btnSaveUndo'); if (!b) return; const u = readUndo();
+  b.hidden = !u; if (u) b.textContent = t('undoBtn', { d: String(u.at || '').slice(0, 10) });
+}
+function askUndo() {
+  const u = readUndo(); if (!u) return; state.pendingSave = null; state.pendingUndo = true;
+  $('saveConfirmTxt').textContent = t('undoAsk', { d: String(u.at || '').slice(0, 10) }); $('saveConfirm').hidden = false;
+}
+function applyUndo() {
+  const u = readUndo(); state.pendingUndo = false; $('saveConfirm').hidden = true; if (!u) return;
+  try { localStorage.setItem(STORE_KEY, u.store); if (u.cur) localStorage.setItem(CUR_KEY, u.cur); else localStorage.removeItem(CUR_KEY); localStorage.removeItem(UNDO_KEY); }
+  catch (e) { toast(t('saveBlocked')); return; }
+  toast(t('undoDone'));
+  setTimeout(() => { try { window.location.reload(); } catch (e) { } }, 700);
+}
+function askImport(text) {
+  const s = readSave(text); state.pendingSave = s; state.pendingUndo = false;
+  if (!s) { $('saveConfirm').hidden = true; toast(t('saveBad')); return; }
+  $('saveConfirmTxt').textContent = t('saveAsk', { a: String(Store.data.lives.length), b: String(dexCounts().cities), c: String(s.lives), d: String(s.cities) });
+  $('saveConfirm').hidden = false;
+}
+function applyImport() {
+  if (state.pendingUndo) { applyUndo(); return; }
+  const s = state.pendingSave; state.pendingSave = null; $('saveConfirm').hidden = true; if (!s) return;
+  try {
+    const prevStore = localStorage.getItem(STORE_KEY), prevCur = localStorage.getItem(CUR_KEY);
+    if (prevStore) localStorage.setItem(UNDO_KEY, JSON.stringify({ at: new Date().toISOString(), store: prevStore, cur: prevCur }));
+    localStorage.setItem(STORE_KEY, JSON.stringify(s.store));
+    if (s.cur) localStorage.setItem(CUR_KEY, JSON.stringify(s.cur)); else localStorage.removeItem(CUR_KEY);
+    if (localStorage.getItem(STORE_KEY) === null) throw new Error('not kept');
+  } catch (e) { toast(t('saveBlocked')); return; }
+  toast(t('saveDone'));
+  setTimeout(() => { try { window.location.reload(); } catch (e) { } }, 700);
+}
+function pickSaveFile() {
+  const f = $('saveFile'); if (!f) return;
+  try { f.value = ''; } catch (e) { }
+  f.click();
+}
+function onSaveFile() {
+  const f = $('saveFile'), file = f && f.files && f.files[0]; if (!file) return;
+  if (file.size > 5e6) { toast(t('saveBad')); return; }
+  try { const r = new FileReader(); r.onload = () => askImport(r.result); r.onerror = () => toast(t('saveBad')); r.readAsText(file); } catch (e) { toast(t('saveBad')); }
+}
 /* Dex & past lives */
 function renderDex() {
   const d = dexCounts();
@@ -5953,7 +6333,7 @@ function bindUI() {
     saveSettings(); renderTopbar(); toast(t(AudioFX.ambOn ? 'ambOn' : 'ambOff'));
   });
   const openDex = () => { renderDex(); openModal('dexModal'); };
-  on('btnDex', 'click', openDex); on('btnDexHome', 'click', openDex);
+  on('btnDex', 'click', openDex);
   on('dexClose', 'click', () => closeModal('dexModal'));
   on('dexTabBreeds', 'click', () => { state.dexTab = 'breeds'; renderDex(); }); on('dexTabCities', 'click', () => { state.dexTab = 'cities'; renderDex(); });
   on('btnPast', 'click', () => { renderPast(); openModal('pastModal'); });
@@ -5972,7 +6352,12 @@ function bindUI() {
   on('paceCozy', 'click', () => { state.pace = 'cozy'; saveSettings(); renderOrigin(); });
   on('paceBrisk', 'click', () => { state.pace = 'brisk'; saveSettings(); renderOrigin(); });
   on('eraBE', 'click', () => { state.era = 'be'; saveSettings(); renderOrigin(); });
-  on('btnOpt', 'click', () => { renderEra(); openModal('optModal'); });
+  on('btnOpt', 'click', () => { renderEra(); renderApp(); renderUndo(); $('saveConfirm').hidden = true; state.pendingUndo = false; openModal('optModal'); });
+  on('btnSaveUndo', 'click', askUndo);
+  on('logoMascot', 'click', () => { const m = $('logoMascot'); AudioFX.sfx('meow'); m.classList.remove('hop'); void m.offsetWidth; m.classList.add('hop'); });
+  on('btnInstall', 'click', appInstall); on('btnSaveOut', 'click', exportSave); on('btnSaveIn', 'click', pickSaveFile);
+  on('saveFile', 'change', onSaveFile); on('saveYes', 'click', applyImport); on('saveNo', 'click', () => { state.pendingSave = null; state.pendingUndo = false; $('saveConfirm').hidden = true; });
+  appInit();
   on('optClose', 'click', () => closeModal('optModal'));
   on('eraCE', 'click', () => { state.era = 'ce'; saveSettings(); renderOrigin(); });
   on('btnBorn', 'click', beginBirth);
@@ -6028,9 +6413,11 @@ function bindUI() {
     else { if (state.hiddenAt) { evClockShift(performance.now() - state.hiddenAt); state.hiddenAt = 0; } if (state.screen === 'life') startTimer(); if (AudioFX.bgmOn && AudioFX.ctx && !(state.cat && state.cat.ended && state.screen === 'end')) AudioFX.startBgm(); }
   });
   window.addEventListener('pagehide', () => saveCurrent());
+  window.addEventListener('resize', fitSoon); fitWatch();
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSoon, () => { }); } catch (e) { }
   window.addEventListener('resize', () => { if (state.screen === 'end' && state.viewing) drawSparkDom($('endSpark'), viewOf(state.viewing).history); });
 }
-window.CAT600M = { SPACE_STAGES, openBodies, openSpaceCities, spaceStageReached, spaceStageCheck, renderMemorial, renderHome, drawRocketFrame, rocketFx, saveCurrent, loadCurrent, resumeLife, clearCurrent, choiceOdds, oddsText, statsRows, statsText, renderStats, REAL_SETS, QR, GAME_URL, shareText, viewOf, shareCard, AudioFX, state, monthTick, chooseEvent, continueEvent, fireEvent, EVENTS, COATS, CITIES, getCityProfile, buildMemorialCanvas, Store, endLife, gfx: { drawHome, drawScene, drawPortrait, getSprite, drawArch, todK, HOMES, drawOwner, drawChild, personSprite, personLook, REACTIONS, reactionFor, setReaction, eventReaction, childFace, petSpotX, petterOf, OWNER_MOODS }, OWNER_STATES, OWNER_LINKS, setOwnerState, ownerPillText, stageOfAge, personalYears, sickRisk, vitOf, checkDeath, pickHome, homeOf, skipToEvent, petSceneCat, isNight, snd: { VOICE_OF, SND, voicePitch, personSay, sceneSound, tapPerson }, evClock, toggleAuto, EV_LIMIT, AUTO_READ, cityFull, maybeFate, rollDayFate, fateEvents, fateHz, eulogy, startLife, ACH, achCheck, achCount, renderAch, renderHome, toggleAuto, SPACE_CITIES, spaceOpen, flagOf, dexCounts, spaceBlocked, cityByKey, getWeather, drawSpaceSky, renderOrigin, renderDex, beginBirth, setCity, doAct, evEligible };
+window.CAT600M = { SPACE_STAGES, openBodies, openSpaceCities, spaceStageReached, spaceStageCheck, renderMemorial, renderHome, drawRocketFrame, rocketFx, saveCurrent, loadCurrent, resumeLife, clearCurrent, choiceOdds, oddsText, statsRows, statsText, renderStats, REAL_SETS, QR, GAME_URL, shareText, viewOf, shareCard, AudioFX, state, monthTick, chooseEvent, continueEvent, fireEvent, EVENTS, COATS, CITIES, getCityProfile, buildMemorialCanvas, Store, endLife, gfx: { drawHome, drawScene, drawPortrait, getSprite, drawArch, todK, HOMES, drawOwner, drawChild, personSprite, personLook, REACTIONS, reactionFor, setReaction, eventReaction, childFace, petSpotX, petterOf, OWNER_MOODS }, OWNER_STATES, OWNER_LINKS, setOwnerState, ownerPillText, stageOfAge, personalYears, sickRisk, vitOf, checkDeath, pickHome, homeOf, skipToEvent, petSceneCat, isNight, snd: { VOICE_OF, SND, voicePitch, personSay, sceneSound, tapPerson }, evClock, toggleAuto, EV_LIMIT, AUTO_READ, cityFull, maybeFate, rollDayFate, fateEvents, fateHz, eulogy, startLife, ACH, achCheck, achCount, renderAch, renderHome, toggleAuto, SPACE_CITIES, spaceOpen, flagOf, dexCounts, spaceBlocked, cityByKey, getWeather, drawSpaceSky, renderOrigin, renderDex, beginBirth, setCity, doAct, evEligible, saveBundle, readSave, askImport, applyImport, renderApp, exportSave, askUndo, readUndo, renderUndo, BENTS, BENT_AT, addBent, choiceBent, bentPill, doCatAction, rollOwnerPath, rollPets, pathOk, petOk };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
 })();
