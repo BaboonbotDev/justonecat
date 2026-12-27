@@ -18,6 +18,7 @@ ok(/id="btnOpt"/.test(sec('scrHome')), 'Options button on home');
 ok(/\.console:has\(\.fitscr\.active\)\{height:100vh;height:100dvh/.test(html), 'one-screen pages are exactly one screen tall');
 ['scrHome', 'scrOrigin', 'scrBirth', 'scrLife'].forEach(id => ok(new RegExp('class="screen fitscr( active)?" id="' + id + '"').test(html), id + ' fits the screen'));
 ok(/#scrLife \.log\{flex:1/.test(html), 'life log takes the space that is left');
+{ const m = html.match(/SCENE_MIN = ([0-9.]+), SCENE_POS_Y = ([0-9.]+)/); ok(m && +m[1] >= 0.85 && +m[2] >= 0.85, 'scene trim keeps the floor cats in view ' + (m && m.slice(1))); }
 ok(/#scrOrigin \.citylist\{flex:1/.test(html), 'city list takes the space that is left');
 ok(/class="gobar"><button[^>]*id="btnOriginBack"[\s\S]*?id="btnBorn"/.test(sec('scrOrigin')), 'Back beside Be born');
 ok(/function fitScreen\(\)/.test(html), 'pages size themselves to the screen');

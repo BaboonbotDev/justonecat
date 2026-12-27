@@ -138,7 +138,7 @@ h2.h{font:700 24px/1.32 'Fredoka','Anuphan',sans-serif;margin:4px 0 2px;text-wra
   #scrBirth #birthNote{font-size:11px!important;line-height:1.4!important}
   #scrBirth .btn{min-height:46px;padding:8px 12px}
   #scrLife.active{gap:0}
-  #homeCanvas,#sceneCanvas{object-fit:cover;object-position:50% 60%}
+  #homeCanvas,#sceneCanvas{object-fit:cover;object-position:50% 90%}
   #scrLife .hud{margin-bottom:6px}#scrLife .meta{margin:6px 0}#scrLife .bars{margin:6px 0;gap:6px 12px}
   #scrLife .ctrl{margin:8px 0}#scrLife .act{min-height:54px}#scrLife .cd{margin:8px 0}
   #scrLife .log{flex:1 1 72px;min-height:72px;overflow-y:auto;align-content:start;overscroll-behavior:contain}
@@ -5464,8 +5464,8 @@ function renderTopbar() {
 /* 1.1.2: on a phone, size each one-screen page to the screen: find the largest --fit at which nothing spills.
    A page that cannot fit even at the smallest size scrolls inside itself, never the whole page. */
 const FIT = { home: ['scrHome', 0.6, 1.2], origin: ['scrOrigin', 1, 1], birth: ['scrBirth', 0.55, 1], life: ['scrLife', 0.7, 1] };
-/* the scene always fills the width; to save height it trims up to 30% off its top and bottom (object-fit: cover) */
-const SCENE_MIN = 0.7, SCENE_POS_Y = 0.6;
+/* the scene always fills the width; to save height it trims at most 12%, almost all off the top, so the cats on the floor stay in view */
+const SCENE_MIN = 0.88, SCENE_POS_Y = 0.9;
 let fitBusy = false, fitQueued = false;
 function fitPhone() { try { return !!(window.matchMedia && window.matchMedia('(max-width:500px)').matches); } catch (e) { return false; } }
 function fitScreen() {
